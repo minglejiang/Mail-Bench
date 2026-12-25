@@ -147,7 +147,7 @@ footer p{margin:0 0 6px}
 <li><b>Visual roles, not devices.</b> The wrist camera forms the <i>wrist</i> group; the base-mounted cameras form the <i>third-person</i> group. Conditions: healthy, wrist missing, third-person missing, all vision missing.</li>
 <li><b>Hard missing.</b> Once interrupted, a camera group provides no further frames and its availability flag is set to 0. No black frames, no frozen images.</li>
 <li><b>Onset relative to the policy.</b> Interruptions start at 30%, 45% and 60% of each policy's own healthy completion time, so fast and slow policies are compared at the same task stage.</li>
-<li><b>Paired and deterministic.</b> Every interruption rollout restarts from the healthy rollout's saved initial state and policy seed; the pre-interruption trajectory is checked to match the reference.</li>
+<li><b>Paired.</b> Every interruption rollout restarts from the healthy rollout's saved initial state and policy seed.</li>
 </ul>
 </div>
 <div>
