@@ -1,0 +1,790 @@
+{
+  "name": "MAIL-Bench LIBERO stale score",
+  "platform": "libero",
+  "suite": "libero",
+  "track": "stale",
+  "grid": {
+    "fault_mode": "stale_k",
+    "onsets": [
+      0.5
+    ],
+    "lengths_ms": [
+      300,
+      500,
+      1000
+    ],
+    "available_rate": null
+  },
+  "official": true,
+  "not_official_because": [],
+  "S_U": 0.62475,
+  "S_MAIL": 0.6416527777777778,
+  "tasks": [
+    {
+      "task": "libero_10_00",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 8,
+        "wrist_missing@1000ms": 3,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 8,
+        "agentview_missing@1000ms": 2,
+        "all_vision_missing@300ms": 8,
+        "all_vision_missing@500ms": 4,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.62,
+      "S_MAIL": 0.62
+    },
+    {
+      "task": "libero_10_01",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 7,
+        "wrist_missing@1000ms": 1,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 8,
+        "agentview_missing@1000ms": 3,
+        "all_vision_missing@300ms": 6,
+        "all_vision_missing@500ms": 1,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.5599999999999998,
+      "S_MAIL": 0.5599999999999998
+    },
+    {
+      "task": "libero_10_02",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 7,
+        "wrist_missing@500ms": 7,
+        "wrist_missing@1000ms": 5,
+        "agentview_missing@300ms": 7,
+        "agentview_missing@500ms": 8,
+        "agentview_missing@1000ms": 1,
+        "all_vision_missing@300ms": 8,
+        "all_vision_missing@500ms": 5,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.58,
+      "S_MAIL": 0.58
+    },
+    {
+      "task": "libero_10_03",
+      "scenes": 10,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 9,
+        "wrist_missing@1000ms": 8,
+        "agentview_missing@300ms": 9,
+        "agentview_missing@500ms": 6,
+        "agentview_missing@1000ms": 2,
+        "all_vision_missing@300ms": 9,
+        "all_vision_missing@500ms": 6,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.67,
+      "S_MAIL": 0.7344444444444445
+    },
+    {
+      "task": "libero_10_04",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 8,
+        "wrist_missing@500ms": 5,
+        "wrist_missing@1000ms": 1,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 4,
+        "agentview_missing@1000ms": 1,
+        "all_vision_missing@300ms": 3,
+        "all_vision_missing@500ms": 1,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.43000000000000005,
+      "S_MAIL": 0.43000000000000005
+    },
+    {
+      "task": "libero_10_05",
+      "scenes": 10,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 7,
+        "wrist_missing@1000ms": 4,
+        "agentview_missing@300ms": 9,
+        "agentview_missing@500ms": 9,
+        "agentview_missing@1000ms": 1,
+        "all_vision_missing@300ms": 9,
+        "all_vision_missing@500ms": 6,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.63,
+      "S_MAIL": 0.6900000000000001
+    },
+    {
+      "task": "libero_10_06",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 8,
+        "wrist_missing@500ms": 7,
+        "wrist_missing@1000ms": 1,
+        "agentview_missing@300ms": 8,
+        "agentview_missing@500ms": 7,
+        "agentview_missing@1000ms": 4,
+        "all_vision_missing@300ms": 7,
+        "all_vision_missing@500ms": 3,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.55,
+      "S_MAIL": 0.55
+    },
+    {
+      "task": "libero_10_07",
+      "scenes": 10,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 9,
+        "wrist_missing@1000ms": 0,
+        "agentview_missing@300ms": 9,
+        "agentview_missing@500ms": 9,
+        "agentview_missing@1000ms": 3,
+        "all_vision_missing@300ms": 8,
+        "all_vision_missing@500ms": 1,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.5700000000000001,
+      "S_MAIL": 0.6233333333333333
+    },
+    {
+      "task": "libero_10_08",
+      "scenes": 10,
+      "healthy_successes": 6,
+      "successes": {
+        "wrist_missing@300ms": 6,
+        "wrist_missing@500ms": 5,
+        "wrist_missing@1000ms": 0,
+        "agentview_missing@300ms": 2,
+        "agentview_missing@500ms": 2,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 1,
+        "all_vision_missing@500ms": 0,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.22000000000000003,
+      "S_MAIL": 0.3266666666666667
+    },
+    {
+      "task": "libero_10_09",
+      "scenes": 10,
+      "healthy_successes": 8,
+      "successes": {
+        "wrist_missing@300ms": 8,
+        "wrist_missing@500ms": 8,
+        "wrist_missing@1000ms": 7,
+        "agentview_missing@300ms": 7,
+        "agentview_missing@500ms": 6,
+        "agentview_missing@1000ms": 5,
+        "all_vision_missing@300ms": 6,
+        "all_vision_missing@500ms": 6,
+        "all_vision_missing@1000ms": 2
+      },
+      "S_U": 0.6299999999999999,
+      "S_MAIL": 0.7675
+    },
+    {
+      "task": "libero_goal_00",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 8,
+        "wrist_missing@1000ms": 8,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 10,
+        "agentview_missing@1000ms": 10,
+        "all_vision_missing@300ms": 10,
+        "all_vision_missing@500ms": 8,
+        "all_vision_missing@1000ms": 6
+      },
+      "S_U": 0.9,
+      "S_MAIL": 0.9
+    },
+    {
+      "task": "libero_goal_01",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 10,
+        "wrist_missing@1000ms": 10,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 10,
+        "agentview_missing@1000ms": 10,
+        "all_vision_missing@300ms": 10,
+        "all_vision_missing@500ms": 9,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.89,
+      "S_MAIL": 0.89
+    },
+    {
+      "task": "libero_goal_02",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 10,
+        "wrist_missing@1000ms": 6,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 10,
+        "agentview_missing@1000ms": 10,
+        "all_vision_missing@300ms": 10,
+        "all_vision_missing@500ms": 10,
+        "all_vision_missing@1000ms": 1
+      },
+      "S_U": 0.8699999999999999,
+      "S_MAIL": 0.8699999999999999
+    },
+    {
+      "task": "libero_goal_03",
+      "scenes": 10,
+      "healthy_successes": 8,
+      "successes": {
+        "wrist_missing@300ms": 6,
+        "wrist_missing@500ms": 1,
+        "wrist_missing@1000ms": 0,
+        "agentview_missing@300ms": 7,
+        "agentview_missing@500ms": 7,
+        "agentview_missing@1000ms": 6,
+        "all_vision_missing@300ms": 4,
+        "all_vision_missing@500ms": 1,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.4,
+      "S_MAIL": 0.48
+    },
+    {
+      "task": "libero_goal_04",
+      "scenes": 10,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 9,
+        "wrist_missing@1000ms": 8,
+        "agentview_missing@300ms": 9,
+        "agentview_missing@500ms": 9,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 9,
+        "all_vision_missing@500ms": 7,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.6900000000000002,
+      "S_MAIL": 0.7566666666666667
+    },
+    {
+      "task": "libero_goal_05",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 9,
+        "wrist_missing@1000ms": 5,
+        "agentview_missing@300ms": 8,
+        "agentview_missing@500ms": 1,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 5,
+        "all_vision_missing@500ms": 0,
+        "all_vision_missing@1000ms": 1
+      },
+      "S_U": 0.49000000000000005,
+      "S_MAIL": 0.49000000000000005
+    },
+    {
+      "task": "libero_goal_06",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 5,
+        "wrist_missing@1000ms": 4,
+        "agentview_missing@300ms": 8,
+        "agentview_missing@500ms": 9,
+        "agentview_missing@1000ms": 9,
+        "all_vision_missing@300ms": 8,
+        "all_vision_missing@500ms": 7,
+        "all_vision_missing@1000ms": 1
+      },
+      "S_U": 0.7,
+      "S_MAIL": 0.7
+    },
+    {
+      "task": "libero_goal_07",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 10,
+        "wrist_missing@1000ms": 10,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 10,
+        "agentview_missing@1000ms": 10,
+        "all_vision_missing@300ms": 10,
+        "all_vision_missing@500ms": 9,
+        "all_vision_missing@1000ms": 9
+      },
+      "S_U": 0.9800000000000001,
+      "S_MAIL": 0.9800000000000001
+    },
+    {
+      "task": "libero_goal_08",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 8,
+        "wrist_missing@1000ms": 5,
+        "agentview_missing@300ms": 6,
+        "agentview_missing@500ms": 6,
+        "agentview_missing@1000ms": 5,
+        "all_vision_missing@300ms": 6,
+        "all_vision_missing@500ms": 4,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.5900000000000001,
+      "S_MAIL": 0.5900000000000001
+    },
+    {
+      "task": "libero_goal_09",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 9,
+        "wrist_missing@1000ms": 5,
+        "agentview_missing@300ms": 4,
+        "agentview_missing@500ms": 1,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 6,
+        "all_vision_missing@500ms": 0,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.44000000000000006,
+      "S_MAIL": 0.44000000000000006
+    },
+    {
+      "task": "libero_object_00",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 10,
+        "wrist_missing@1000ms": 8,
+        "agentview_missing@300ms": 8,
+        "agentview_missing@500ms": 8,
+        "agentview_missing@1000ms": 3,
+        "all_vision_missing@300ms": 8,
+        "all_vision_missing@500ms": 9,
+        "all_vision_missing@1000ms": 1
+      },
+      "S_U": 0.7499999999999999,
+      "S_MAIL": 0.7499999999999999
+    },
+    {
+      "task": "libero_object_01",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 10,
+        "wrist_missing@1000ms": 8,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 10,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 9,
+        "all_vision_missing@500ms": 9,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.7500000000000001,
+      "S_MAIL": 0.7500000000000001
+    },
+    {
+      "task": "libero_object_02",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 9,
+        "wrist_missing@1000ms": 4,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 10,
+        "agentview_missing@1000ms": 1,
+        "all_vision_missing@300ms": 10,
+        "all_vision_missing@500ms": 8,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.71,
+      "S_MAIL": 0.71
+    },
+    {
+      "task": "libero_object_03",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 10,
+        "wrist_missing@1000ms": 4,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 10,
+        "agentview_missing@1000ms": 3,
+        "all_vision_missing@300ms": 9,
+        "all_vision_missing@500ms": 5,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.7100000000000001,
+      "S_MAIL": 0.7100000000000001
+    },
+    {
+      "task": "libero_object_04",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 9,
+        "wrist_missing@1000ms": 7,
+        "agentview_missing@300ms": 9,
+        "agentview_missing@500ms": 7,
+        "agentview_missing@1000ms": 1,
+        "all_vision_missing@300ms": 8,
+        "all_vision_missing@500ms": 9,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.69,
+      "S_MAIL": 0.69
+    },
+    {
+      "task": "libero_object_05",
+      "scenes": 10,
+      "healthy_successes": 8,
+      "successes": {
+        "wrist_missing@300ms": 7,
+        "wrist_missing@500ms": 7,
+        "wrist_missing@1000ms": 7,
+        "agentview_missing@300ms": 7,
+        "agentview_missing@500ms": 5,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 7,
+        "all_vision_missing@500ms": 3,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.51,
+      "S_MAIL": 0.6174999999999999
+    },
+    {
+      "task": "libero_object_06",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 10,
+        "wrist_missing@1000ms": 10,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 10,
+        "agentview_missing@1000ms": 1,
+        "all_vision_missing@300ms": 10,
+        "all_vision_missing@500ms": 6,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.7699999999999999,
+      "S_MAIL": 0.7699999999999999
+    },
+    {
+      "task": "libero_object_07",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 7,
+        "wrist_missing@1000ms": 4,
+        "agentview_missing@300ms": 6,
+        "agentview_missing@500ms": 3,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 3,
+        "all_vision_missing@500ms": 5,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.48,
+      "S_MAIL": 0.48
+    },
+    {
+      "task": "libero_object_08",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 9,
+        "wrist_missing@1000ms": 6,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 10,
+        "agentview_missing@1000ms": 4,
+        "all_vision_missing@300ms": 10,
+        "all_vision_missing@500ms": 9,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.78,
+      "S_MAIL": 0.78
+    },
+    {
+      "task": "libero_object_09",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 10,
+        "wrist_missing@1000ms": 4,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 6,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 9,
+        "all_vision_missing@500ms": 7,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.66,
+      "S_MAIL": 0.66
+    },
+    {
+      "task": "libero_spatial_00",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 8,
+        "wrist_missing@1000ms": 2,
+        "agentview_missing@300ms": 8,
+        "agentview_missing@500ms": 7,
+        "agentview_missing@1000ms": 9,
+        "all_vision_missing@300ms": 5,
+        "all_vision_missing@500ms": 1,
+        "all_vision_missing@1000ms": 3
+      },
+      "S_U": 0.63,
+      "S_MAIL": 0.63
+    },
+    {
+      "task": "libero_spatial_01",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 8,
+        "wrist_missing@500ms": 10,
+        "wrist_missing@1000ms": 7,
+        "agentview_missing@300ms": 4,
+        "agentview_missing@500ms": 4,
+        "agentview_missing@1000ms": 2,
+        "all_vision_missing@300ms": 3,
+        "all_vision_missing@500ms": 0,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.48,
+      "S_MAIL": 0.48
+    },
+    {
+      "task": "libero_spatial_02",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 10,
+        "wrist_missing@1000ms": 7,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 10,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 10,
+        "all_vision_missing@500ms": 6,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.73,
+      "S_MAIL": 0.73
+    },
+    {
+      "task": "libero_spatial_03",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 8,
+        "wrist_missing@500ms": 7,
+        "wrist_missing@1000ms": 4,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 5,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 8,
+        "all_vision_missing@500ms": 2,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.54,
+      "S_MAIL": 0.54
+    },
+    {
+      "task": "libero_spatial_04",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 10,
+        "wrist_missing@1000ms": 8,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 7,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 9,
+        "all_vision_missing@500ms": 4,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.68,
+      "S_MAIL": 0.68
+    },
+    {
+      "task": "libero_spatial_05",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 7,
+        "wrist_missing@1000ms": 4,
+        "agentview_missing@300ms": 5,
+        "agentview_missing@500ms": 2,
+        "agentview_missing@1000ms": 2,
+        "all_vision_missing@300ms": 2,
+        "all_vision_missing@500ms": 5,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.4600000000000001,
+      "S_MAIL": 0.4600000000000001
+    },
+    {
+      "task": "libero_spatial_06",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 8,
+        "wrist_missing@1000ms": 6,
+        "agentview_missing@300ms": 6,
+        "agentview_missing@500ms": 9,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 7,
+        "all_vision_missing@500ms": 4,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.6,
+      "S_MAIL": 0.6
+    },
+    {
+      "task": "libero_spatial_07",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 8,
+        "wrist_missing@1000ms": 4,
+        "agentview_missing@300ms": 8,
+        "agentview_missing@500ms": 6,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 6,
+        "all_vision_missing@500ms": 2,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.54,
+      "S_MAIL": 0.54
+    },
+    {
+      "task": "libero_spatial_08",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 9,
+        "wrist_missing@1000ms": 7,
+        "agentview_missing@300ms": 3,
+        "agentview_missing@500ms": 4,
+        "agentview_missing@1000ms": 6,
+        "all_vision_missing@300ms": 4,
+        "all_vision_missing@500ms": 1,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.53,
+      "S_MAIL": 0.53
+    },
+    {
+      "task": "libero_spatial_09",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 10,
+        "wrist_missing@500ms": 8,
+        "wrist_missing@1000ms": 1,
+        "agentview_missing@300ms": 8,
+        "agentview_missing@500ms": 8,
+        "agentview_missing@1000ms": 1,
+        "all_vision_missing@300ms": 9,
+        "all_vision_missing@500ms": 3,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.58,
+      "S_MAIL": 0.58
+    }
+  ],
+  "one_checkpoint_per_suite": false,
+  "evaluation_scenes_used": "none",
+  "measurement_identity": {
+    "method_id": "pi05_libero",
+    "checkpoint_hash": "b963f72ac1f5967455db2123ab006767b307f096d6e71a4bba5a7f40fbcbe5c5",
+    "method_config_hash": "c362819304e19f3c76f3faea8875965bf69713d9c49aaa182180c0eee0ec2a16",
+    "runner_config_hash": "29afd972e4d501039c7503e6a3d85f0286e3c81888a931847d71277def0e76ee",
+    "dataset_authorization_hash": "22fe99671c8d04bc0c17ca2ab981fdae11ab151c24c1ae335c2f5e78f8d4be20"
+  },
+  "cells_that_raised": {
+    "healthy": {},
+    "fault": {}
+  },
+  "cells_without_fault_exposure": 0,
+  "fault_exposure_medians": {
+    "faulted_observations_consumed": 31.0,
+    "post_fault_action_steps": 156.0,
+    "max_actions_after_fault_query": 5.0,
+    "native_action_chunk_length": 10.0,
+    "mean_query_interval": 5.0,
+    "post_onset_query_count": 31.0
+  },
+  "completion_steps": {
+    "pairs": 2113,
+    "median_delay": 34.0,
+    "median_relative_delay": 0.2573099415204678
+  },
+  "benchmark_version": "1.1.0",
+  "suites": {
+    "libero_spatial": {
+      "S_U": 0.5770000000000001,
+      "S_MAIL": 0.5770000000000001
+    },
+    "libero_object": {
+      "S_U": 0.6809999999999999,
+      "S_MAIL": 0.69175
+    },
+    "libero_goal": {
+      "S_U": 0.6950000000000001,
+      "S_MAIL": 0.7096666666666668
+    },
+    "libero_10": {
+      "S_U": 0.546,
+      "S_MAIL": 0.5881944444444445
+    }
+  }
+}

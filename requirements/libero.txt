@@ -1,0 +1,19 @@
+# LIBERO's direct dependencies, on Python 3.11 (docs/REFERENCE_ENVIRONMENT.md)
+robosuite==1.4.1
+mujoco==3.2.3
+bddl==1.0.1
+# bddl imports future without declaring it
+future==0.18.3
+numpy==1.26.4
+scipy==1.11.4
+numba==0.59.1
+PyYAML==6.0.2
+termcolor==2.4.0
+opencv-python==4.6.0.66
+pillow==10.4.0
+PyOpenGL==3.1.7
+# imported by LIBERO's envs package
+matplotlib==3.8.4
+gym==0.25.2
+cloudpickle==2.1.0
+easydict==1.9

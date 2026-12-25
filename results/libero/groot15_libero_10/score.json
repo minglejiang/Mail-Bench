@@ -1,0 +1,236 @@
+{
+  "name": "MAIL-Bench LIBERO libero_10 score",
+  "platform": "libero",
+  "suite": "libero_10",
+  "track": null,
+  "grid": {
+    "fault_mode": "hard_missing",
+    "onsets": [
+      0.3,
+      0.45,
+      0.6
+    ],
+    "lengths_ms": [],
+    "available_rate": null
+  },
+  "official": true,
+  "not_official_because": [],
+  "S_U": 0.251,
+  "S_MAIL": 0.2919880952380952,
+  "tasks": [
+    {
+      "task": "libero_10_00",
+      "scenes": 10,
+      "healthy_successes": 7,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 1,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 3,
+        "agentview_missing@0.45": 3,
+        "agentview_missing@0.60": 4,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.18,
+      "S_MAIL": 0.22714285714285715
+    },
+    {
+      "task": "libero_10_01",
+      "scenes": 10,
+      "healthy_successes": 8,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 2,
+        "wrist_missing@0.60": 5,
+        "agentview_missing@0.30": 1,
+        "agentview_missing@0.45": 3,
+        "agentview_missing@0.60": 1,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.21000000000000002,
+      "S_MAIL": 0.2425
+    },
+    {
+      "task": "libero_10_02",
+      "scenes": 10,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@0.30": 2,
+        "wrist_missing@0.45": 2,
+        "wrist_missing@0.60": 3,
+        "agentview_missing@0.30": 5,
+        "agentview_missing@0.45": 3,
+        "agentview_missing@0.60": 5,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.29,
+      "S_MAIL": 0.31222222222222223
+    },
+    {
+      "task": "libero_10_03",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 4,
+        "wrist_missing@0.45": 6,
+        "wrist_missing@0.60": 6,
+        "agentview_missing@0.30": 5,
+        "agentview_missing@0.45": 8,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.47000000000000003,
+      "S_MAIL": 0.47000000000000003
+    },
+    {
+      "task": "libero_10_04",
+      "scenes": 10,
+      "healthy_successes": 4,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 2,
+        "wrist_missing@0.60": 2,
+        "agentview_missing@0.30": 0,
+        "agentview_missing@0.45": 3,
+        "agentview_missing@0.60": 2,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.12999999999999998,
+      "S_MAIL": 0.265
+    },
+    {
+      "task": "libero_10_05",
+      "scenes": 10,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@0.30": 8,
+        "wrist_missing@0.45": 8,
+        "wrist_missing@0.60": 7,
+        "agentview_missing@0.30": 2,
+        "agentview_missing@0.45": 8,
+        "agentview_missing@0.60": 7,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.49000000000000005,
+      "S_MAIL": 0.5344444444444445
+    },
+    {
+      "task": "libero_10_06",
+      "scenes": 10,
+      "healthy_successes": 6,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 1,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 0,
+        "agentview_missing@0.45": 1,
+        "agentview_missing@0.60": 0,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.09,
+      "S_MAIL": 0.11000000000000001
+    },
+    {
+      "task": "libero_10_07",
+      "scenes": 10,
+      "healthy_successes": 7,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 3,
+        "agentview_missing@0.30": 2,
+        "agentview_missing@0.45": 3,
+        "agentview_missing@0.60": 7,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.22999999999999998,
+      "S_MAIL": 0.2985714285714286
+    },
+    {
+      "task": "libero_10_08",
+      "scenes": 10,
+      "healthy_successes": 2,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 0,
+        "agentview_missing@0.45": 0,
+        "agentview_missing@0.60": 1,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.030000000000000006,
+      "S_MAIL": 0.06999999999999999
+    },
+    {
+      "task": "libero_10_09",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 5,
+        "wrist_missing@0.45": 5,
+        "wrist_missing@0.60": 9,
+        "agentview_missing@0.30": 0,
+        "agentview_missing@0.45": 3,
+        "agentview_missing@0.60": 7,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.38999999999999996,
+      "S_MAIL": 0.38999999999999996
+    }
+  ],
+  "one_checkpoint_per_suite": true,
+  "evaluation_scenes_used": "not recorded",
+  "measurement_identity": {
+    "method_id": "groot_n1_5_libero_10",
+    "checkpoint_hash": "134a7e92a84d21e4fe70a774b2e2c27220501627a8c6c4f5dca204cfe2f49a42",
+    "method_config_hash": "54f9ad5ad909385910403ec33dc87b0620283bb5bad75bae8933e657c3d1230c",
+    "runner_config_hash": "95ccdae4a3bba13016f80c8b04de68b516b8137047bee2fdd0299634c3458650",
+    "dataset_authorization_hash": "22fe99671c8d04bc0c17ca2ab981fdae11ab151c24c1ae335c2f5e78f8d4be20"
+  },
+  "cells_that_raised": {
+    "healthy": {},
+    "fault": {}
+  },
+  "cells_without_fault_exposure": 0,
+  "fault_exposure_medians": {
+    "faulted_observations_consumed": 386.0,
+    "post_fault_action_steps": 386.0,
+    "max_actions_after_fault_query": 1.0,
+    "native_action_chunk_length": 16.0,
+    "mean_query_interval": 1.0,
+    "post_onset_query_count": 386.0
+  },
+  "completion_steps": {
+    "pairs": 179,
+    "median_delay": 8.0,
+    "median_relative_delay": 0.03428571428571429
+  },
+  "benchmark_version": "1.1.0",
+  "suites": {
+    "libero_10": {
+      "S_U": 0.251,
+      "S_MAIL": 0.2919880952380952
+    }
+  }
+}

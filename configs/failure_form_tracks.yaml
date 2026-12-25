@@ -1,0 +1,24 @@
+# The failure-form tracks: three missing states at three onsets, or at one onset and three lengths.
+
+# A black frame, the camera reported available.
+blackout:
+  mode: blackout
+  onsets: [0.30, 0.45, 0.60]
+
+# The last frame before the onset, held, the camera reported available.
+freeze:
+  mode: freeze
+  onsets: [0.30, 0.45, 0.60]
+
+# The frame captured lengths_ms earlier, the camera reported available.
+stale:
+  mode: stale_k
+  onsets: [0.50]
+  lengths_ms: [300, 500, 1000]
+
+# Blocks of lengths_ms: the first missing, each later one delivered with probability available_rate.
+burst:
+  mode: burst_dropout
+  onsets: [0.50]
+  lengths_ms: [300, 500, 1000]
+  available_rate: 0.5

@@ -1,0 +1,21 @@
+# RoboCasa365's direct dependencies, on Python 3.11 (docs/REFERENCE_ENVIRONMENT.md)
+numpy==2.2.5
+scipy==1.15.3
+torch==2.7.1
+mujoco==3.3.1
+gymnasium==0.29.1
+robosuite @ git+https://github.com/ARISE-Initiative/robosuite.git@5ce6643f3092639d08f7b0f90ed1c6a84f50552c
+robocasa @ git+https://github.com/robocasa/robocasa.git@a07e365c958c4216cd6bbd5f30b47f09a65c6f00
+PyYAML==6.0.3
+h5py==3.16.0
+lxml==6.1.2
+numba==0.61.2
+opencv-python-headless==4.11.0.86
+# robosuite and RoboCasa ask for opencv-python too, unpinned
+opencv-python==4.11.0.86
+imageio==2.37.4
+pillow==12.3.0
+PyOpenGL==3.1.10
+glfw==2.10.2
+termcolor==3.3.0
+tqdm==4.70.0

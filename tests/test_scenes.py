@@ -1,439 +1,369 @@
-"""Freezing a scene, replaying it, and refusing anything that is not it.
+"""The frozen scenes: the archives, their suites, and what a replay restores and refuses."""
 
-The simulator is faked -- MuJoCo has its own tests -- but the capture order, the
-replay order, the hashes and the gate are the real ones. What these check is
-that a paired comparison cannot be produced from two different starting states,
-however that difference arose.
-"""
-
+import io
 import json
-import tempfile
+import re
 import shutil
-from pathlib import Path
+import subprocess
+import sys
+import tarfile
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
-from mail_bench.scenes import (
-    SceneBank,
-    SceneBankError,
-    ScenePairingError,
-    capture_episode,
-    restore_episode,
-    state_digest,
-)
-
-
-class FakeSimState:
-    def __init__(self, values):
-        self.values = np.asarray(values, dtype=np.float64)
-
-    def flatten(self):
-        return self.values
-
-
-class FakeSim:
-    def __init__(self, xml, state):
-        self._xml = xml
-        self._state = np.asarray(state, dtype=np.float64)
-        self.model = self
-        self.calls = []
-
-    def get_xml(self):
-        return self._xml
-
-    def get_state(self):
-        return FakeSimState(self._state)
-
-    def reset(self):
-        self.calls.append("sim.reset")
-
-    def set_state_from_flattened(self, state):
-        self.calls.append("set_state")
-        self._state = np.asarray(state, dtype=np.float64)
-
-    def forward(self):
-        self.calls.append("forward")
-
-
-class FakeEnv:
-    """A stand-in with the replay API, and a scene that resamples on reset."""
-
-    def __init__(self, *, drift_on_reset=False):
-        self.ep_meta = {"lang": "open the drawer", "layout_id": 3, "style_id": 4}
-        self._settled = np.arange(12, dtype=np.float64) / 7.0
-        self.sim = FakeSim("<mujoco><worldbody/></mujoco>", self._settled)
-        self.drift_on_reset = drift_on_reset
-        self.calls = []
-        self.rng = None
-        self.robots = []
-
-    def get_ep_meta(self):
-        return dict(self.ep_meta)
-
-    def set_ep_meta(self, meta):
-        self.calls.append("set_ep_meta")
-        self.ep_meta = dict(meta)
-
-    def reset(self):
-        self.calls.append("reset")
-        if self.drift_on_reset:
-            # What an unfrozen environment does: a fresh draw every reset.
-            self.sim._state = self.sim._state + 0.5
-
-    def edit_model_xml(self, xml):
-        self.calls.append("edit_model_xml")
-        return xml
-
-    def reset_from_xml_string(self, xml):
-        self.calls.append("reset_from_xml_string")
-        self.sim._xml = xml
-
-
-def frozen(env, **overrides):
-    arguments = dict(
-        namespace="official", platform="robocasa365", task="OpenDrawer",
-        episode_index=0, split="target", episode_seed=7,
-        environment_revision="a" * 40,
-    )
-    arguments.update(overrides)
-    return capture_episode(env, **arguments)
-
-
-def test_a_scene_is_frozen_only_after_it_has_settled():
-    env = FakeEnv()
-    with pytest.raises(SceneBankError, match="has not settled"):
-        frozen(env, settled=False)
-    episode, _, _, _ = frozen(env)
-    assert episode.captured_after_settling is True
-
-
-def test_pilot_scenes_cannot_be_written_into_the_official_bank(tmp_path):
-    env = FakeEnv()
-    with pytest.raises(SceneBankError, match="not one of"):
-        frozen(env, namespace="scratch")
-
-    episode, meta, xml, state = frozen(env, namespace="pilot")
-    with pytest.raises(SceneBankError, match="namespace"):
-        SceneBank(tmp_path, namespace="official").write(episode, meta, xml, state)
-    # Its own bank accepts it, and the two banks are different directories.
-    SceneBank(tmp_path, namespace="pilot").write(episode, meta, xml, state)
-    assert (tmp_path / "pilot").is_dir()
-    assert not (tmp_path / "official").exists()
-
-
-def test_replay_restores_the_frozen_state_in_the_platforms_own_order():
-    env = FakeEnv(drift_on_reset=True)
-    episode, meta, xml, state = frozen(env)
-
-    # The environment moves on: a later episode has a different scene.
-    env.reset()
-    assert state_digest(env.sim.get_state().flatten()) != episode.state0_sha256
-
-    digest = restore_episode(env, episode, meta, xml, state)
-    assert digest == episode.state0_sha256
-    order = [call for call in env.calls if call in
-             ("set_ep_meta", "reset", "reset_from_xml_string")]
-    assert order[-3:] == ["set_ep_meta", "reset", "reset_from_xml_string"]
-    assert env.sim.calls[-3:] == ["sim.reset", "set_state", "forward"]
-
-
-def test_a_fixture_that_does_not_match_its_hashes_is_refused():
-    env = FakeEnv()
-    episode, meta, xml, state = frozen(env)
-
-    with pytest.raises(ScenePairingError, match="metadata does not match"):
-        restore_episode(env, episode, {**meta, "layout_id": 99}, xml, state)
-    with pytest.raises(ScenePairingError, match="XML does not match"):
-        restore_episode(env, episode, meta, xml + "<!-- edited -->", state)
-    with pytest.raises(ScenePairingError, match="stored state does not match"):
-        restore_episode(env, episode, meta, xml, np.asarray(state) + 1e-9)
-
-
-def test_a_replay_that_lands_somewhere_else_is_caught():
-    class Disobedient(FakeEnv):
-        def edit_model_xml(self, xml):
-            return xml
-
-        def reset_from_xml_string(self, xml):
-            super().reset_from_xml_string(xml)
-            self.sim._state = self.sim._state + 1.0     # silently resampled
-
-        def _restore(self, state):
-            pass
-
-    env = Disobedient()
-    episode, meta, xml, state = frozen(env)
-    # set_state_from_flattened is what should win; make it a no-op to simulate a
-    # platform that ignored the restore.
-    env.sim.set_state_from_flattened = lambda values: env.sim.calls.append("ignored")
-    with pytest.raises(ScenePairingError, match="landed on state"):
-        restore_episode(env, episode, meta, xml, state)
-
-
-
-def test_a_bank_round_trip_restores_the_same_scene(tmp_path):
-    env = FakeEnv(drift_on_reset=True)
-    episode, meta, xml, state = frozen(env)
-    bank = SceneBank(tmp_path, namespace="official")
-    bank.write(episode, meta, xml, state)
-
-    assert bank.episodes("robocasa365", "OpenDrawer") == (0,)
-    restored, ep_meta, xml, state0 = bank.read("robocasa365", "OpenDrawer", 0)
-    digest = restore_episode(env, restored, ep_meta, xml, state0)
-    assert restored.identity == episode.identity
-    assert digest == episode.state0_sha256
-
-
-def test_a_missing_episode_is_an_error_not_a_fresh_sample(tmp_path):
-    bank = SceneBank(tmp_path, namespace="official")
-    with pytest.raises(SceneBankError, match="no frozen episode"):
-        bank.read("robocasa365", "OpenDrawer", 4)
-
-
-def test_an_edited_manifest_is_detected(tmp_path):
-    env = FakeEnv()
-    episode, meta, xml, state = frozen(env)
-    bank = SceneBank(tmp_path, namespace="official")
-    manifest = bank.write(episode, meta, xml, state)
-
-    document = json.loads(manifest.read_text(encoding="utf-8"))
-    document["episode_seed"] = 999            # identity left as it was
-    manifest.write_text(json.dumps(document), encoding="utf-8")
-    with pytest.raises(SceneBankError, match="was edited"):
-        bank.read("robocasa365", "OpenDrawer", 0)
-
-
-def test_the_identity_does_not_depend_on_where_it_is_stored():
-    env = FakeEnv()
-    official, _, _, _ = frozen(env, namespace="official")
-    pilot, _, _, _ = frozen(env, namespace="pilot")
-    # The same scene is the same scene; the bank it sits in is not part of it.
-    assert official.identity == pilot.identity
-    assert official.namespace != pilot.namespace
-
-
-def test_the_module_carries_no_fault_or_model_logic():
-    source = (Path(__file__).resolve().parents[1]
-              / "src" / "mail_bench" / "scenes.py").read_text(encoding="utf-8")
-    import ast
-
-    tree = ast.parse(source)
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef)):
-            body = node.body
-            if body and isinstance(body[0], ast.Expr) and \
-                    isinstance(body[0].value, ast.Constant) and \
-                    isinstance(body[0].value.value, str):
-                node.body = body[1:] or [ast.Pass()]
-    code = ast.unparse(tree)
-    for forbidden in ("availability", "fault", "camera", "policy", "randomize"):
-        assert forbidden not in code, f"the scene bank carries {forbidden} logic"
-
-
-def test_a_fixture_survives_an_environment_that_edits_its_own_metadata():
-    """RoboCasa rewrites its episode metadata while loading a model.
-
-    A shallow copy would share the nested structures, so the second replay of a
-    scene would compare its fixture against something the first replay changed
-    and refuse a scene that is in fact correct.
-    """
-    class Mutating(FakeEnv):
-        def set_ep_meta(self, meta):
-            super().set_ep_meta(meta)
-            # What loading does: reach into the nested structure and edit it.
-            self.ep_meta.setdefault("object_cfgs", []).append({"resampled": True})
-            self.ep_meta["layout_id"] = 99
-
-    env = Mutating()
-    env.ep_meta["object_cfgs"] = [{"name": "drawer"}]
-    episode, meta, xml, state = frozen(env)
-
-    for _ in range(3):
-        assert restore_episode(env, episode, meta, xml, state) == episode.state0_sha256
-    # The caller's copy is untouched however many times the environment edited its own.
-    assert meta["object_cfgs"] == [{"name": "drawer"}]
-    assert meta["layout_id"] == 3
-
-
-def test_a_scene_is_never_shared_between_a_diagnostic_bank_and_the_official_one():
-    """Namespace and bank id are part of what a unit is; the protocol is not.
-
-    A diagnostic bank and the official one must not hand out the same scene,
-    and two different banks must not either. The protocol version is deliberately
-    absent: with it, a scene bank would become invalid whenever the scoring rule,
-    the fault grid or the benchmark's name changed, and renaming a benchmark is
-    not a new set of kitchens.
-    """
-    from mail_bench.scenes import SCENE_BANK_ID, episode_seed
-
-    def seed(namespace, bank=SCENE_BANK_ID):
-        return episode_seed("robocasa365", "OpenDrawer", 0,
-                            namespace=namespace, scene_bank_id=bank)
-
-    admission = seed("admission")
-    official = seed("official")
-    other_bank = seed("official", "mail_robocasa_atomic_unseen_v1")
-    assert len({admission, official, other_bank}) == 3
-
-    # Same unit, same answer, every time.
-    assert seed("official") == official
-    # And different episodes of one task differ.
-    assert episode_seed("robocasa365", "OpenDrawer", 1,
-                        namespace="official") != official
-
-
-def test_the_protocol_version_cannot_reach_the_scene_seed():
-    """The protocol version cannot reach the scene seed: a scoring-rule or
-    name change must not redraw 900 scenes. The seed takes no protocol
-    argument.
-    """
-    import inspect
-
-    from mail_bench.scenes import episode_seed
-
-    parameters = inspect.signature(episode_seed).parameters
-    assert "scene_bank_id" in parameters
-    assert not any("protocol" in name for name in parameters), sorted(parameters)
-
-
-def test_a_replay_does_not_depend_on_the_episodes_the_environment_already_ran():
-    """The platform's reset draws a layout from the environment's RNG and
-    initialises the controllers from that pose; on a reused environment the
-    RNG has moved on. Restoring qpos/qvel alone would leave the controllers
-    aimed at a pose the healthy rollout never saw, and identical actions would
-    diverge within a few steps. The replay seeds the RNG from the frozen episode
-    and resets the controllers from the restored state."""
-    import numpy as np
-
-    class Controller:
-        def __init__(self):
-            self.calls = []
-
-        def update_state(self):
-            self.calls.append("update_state")
-
-        def reset(self):
-            self.calls.append("reset")
-
-    class Robot:
-        def __init__(self):
-            self.composite_controller = Controller()
-
-    env = FakeEnv()
-    env.robots = [Robot(), Robot()]
-    env.rng = np.random.default_rng(999)
-    env.rng.random()                                     # the RNG has moved on
-    episode, ep_meta, xml, state0 = frozen(env)
-    restore_episode(env, episode, ep_meta, xml, state0)
-    # Seeded from the frozen episode: the first draw is the seed's first draw.
-    assert env.rng.random() == np.random.default_rng(episode.episode_seed).random()
-    for robot in env.robots:
-        assert robot.composite_controller.calls == ["update_state", "reset"]
-    # An environment whose replay could depend on its history is refused.
-    bare = FakeEnv()
-    del bare.rng
-    with pytest.raises(ScenePairingError, match="no rng"):
-        restore_episode(bare, episode, ep_meta, xml, state0)
-
-
-
-def test_a_bank_that_is_not_the_published_one_is_refused(tmp_path):
-    """The frozen scenes are what make two runs on two machines one experiment.
-
-    Anyone may build the bank locally, and a local build is not guaranteed to
-    reproduce the reference bytes: the simulator's version, its assets and its
-    sampler all feed the settled initial state. So an official run checks the
-    bank it was given against the published identity, and a bank that differs
-    by one scene is refused rather than scored.
-    """
-    import json
-
-    from mail_bench.scenes import SCENE_BANK_ID, SceneBank, SceneBankError
-
-    bank = SceneBank(tmp_path, namespace="official")
-    env = FakeEnv()
-    episode, meta, xml, state = frozen(env)
-    bank.write(episode, meta, xml, state)
-    written = {f"{episode.task}#{episode.episode_index:04d}": episode.identity}
-    identity = {"scene_bank_id": SCENE_BANK_ID, "namespace": "official",
-                "platform": episode.platform, "scene_identities": dict(written)}
-
-    bank.verify_against(identity)                       # the bank it describes
-
-    other = dict(identity, scene_bank_id="some_other_bank_v1")
-    with pytest.raises(SceneBankError, match="published bank is"):
-        bank.verify_against(other)
-
-    changed = json.loads(json.dumps(identity))
-    key = sorted(written)[0]
-    changed["scene_identities"][key] = "0" * 64
-    with pytest.raises(SceneBankError, match="not the published one"):
-        bank.verify_against(changed)
-
-    extra = json.loads(json.dumps(identity))
-    extra["scene_identities"][f"{episode.task}#0099"] = "1" * 64
-    with pytest.raises(SceneBankError, match="could not be read"):
-        bank.verify_against(extra)
-
-
-def test_a_scene_whose_payload_bytes_were_altered_is_refused_before_any_rollout(tmp_path):
-    """The identity record alone would pass: it is recomputed from its own
-    fields. The payload files are hashed against that record, so a bank edited
-    after freezing is refused at the preflight, not when the scene is restored."""
-    import json
-
-    import numpy as np
-
-    from mail_bench.scenes import SCENE_BANK_ID, SceneBank, SceneBankError
-
-    env = FakeEnv()
-    episode, meta, xml, state = frozen(env)
-    identity = {"scene_bank_id": SCENE_BANK_ID, "namespace": "official",
-                "platform": episode.platform,
-                "scene_identities": {f"{episode.task}#{episode.episode_index:04d}": episode.identity}}
-    for payload, tamper in (
-        ("model.xml", lambda p: p.write_text(p.read_text(encoding="utf-8") + " ", encoding="utf-8")),
-        ("ep_meta.json", lambda p: p.write_text(json.dumps(dict(json.loads(p.read_text(encoding="utf-8")), extra=1)), encoding="utf-8")),
-        ("state0.npy", lambda p: np.save(p, np.load(p) + 1.0)),
-    ):
-        root = tmp_path / payload.replace(".", "_")
-        bank = SceneBank(root, namespace="official")
-        bank.write(episode, meta, xml, state)
-        bank.verify_against(identity)
-        tamper(next(root.rglob(payload)))
-        with pytest.raises(SceneBankError, match="payload bytes"):
-            bank.verify_against(identity)
-
-
-def test_the_shipped_bank_archive_is_the_published_one():
-    """The bank an outsider gets must be the bank the identity describes.
-
-    An official run is held to the published identity and the only way to
-    obtain that bank is this archive, so the two have to agree or nobody
-    outside this repository can produce an official score at all.
-    """
-    import hashlib
-    import subprocess
-    import tarfile
-
-    root = Path(__file__).resolve().parents[1]
-    archive = root / "scene_bank" / "mail_bench_scene_bank_official.tar.zst"
-    assert archive.is_file(), "the frozen bank does not ship with the repository"
-
-    recorded = (root / "scene_bank" / "SHA256SUMS").read_text().split()[0]
-    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-    assert digest == recorded, "the archive does not match its own checksum"
-
-    if not shutil.which("zstd"):
-        pytest.skip("zstd is not installed; the checksum was still checked")
-    with tempfile.TemporaryDirectory() as tmp:
-        raw = subprocess.run(["zstd", "-dq", "-c", str(archive)], check=True,
-                             capture_output=True).stdout
-        tar_path = Path(tmp) / "bank.tar"
-        tar_path.write_bytes(raw)
-        with tarfile.open(tar_path) as tar:
-            tar.extractall(tmp, filter="data")
-        identity = json.loads(
-            (root / "configs" / "scene_bank_identity.json").read_text(encoding="utf-8"))
-        SceneBank(tmp, namespace="official").verify_against(identity)
+from mail_bench.kernel.cellerrors import FatalRunError
+from mail_bench.kernel.manifest import semantic_sha256
+from mail_bench.platforms import scene_adapter
+from mail_bench.platforms.libero import LiberoScene, hard_reset, make_environment, normalised_model_xml
+from mail_bench.platforms.robocasa import (RoboCasaScene, convert_action, observe_as_reset, require_robosuite_compiler,
+                                           restore_episode, with_robosuite_compiler)
+from mail_bench.scenes.bank import (FROZEN, FrozenEpisode, SceneBankError, ScenePairingError, bytes_digest,
+                                    frozen_digest, published_identities, scene_key, state_digest)
+from mail_bench.scenes.suite import horizons, libero_suites, ranked_form, suite, verify_against_platform
+
+from bench import CAMERAS, ROOT
+import simulators
+
+
+# ---------------------------------------------------------------------------- what is frozen
+def test_the_suites_and_grids_have_the_published_sizes():
+    assert (len(horizons("robocasa365")), suite("robocasa365")["scenes_per_task"]) == (18, 50)
+    assert (min(horizons("robocasa365").values()), max(horizons("robocasa365").values())) == (450, 1050)
+    assert suite("libero")["scenes_per_task"] == 10
+    steps = horizons("libero")
+    assert {name: (len(tasks), {steps[task] for task in tasks}) for name, tasks in libero_suites().items()} == {
+        "libero_spatial": (10, {220}), "libero_object": (10, {280}), "libero_goal": (10, {300}),
+        "libero_10": (10, {520})}
+    for track in (None, "blackout", "freeze", "stale", "burst"):
+        form = ranked_form(track)
+        assert len(form.onsets) * len(form.steps(20)) == 3
+    assert list(ranked_form("stale").steps(20)) == list(ranked_form("burst").steps(20)) == [6, 10, 20]
+    # Every value of the frozen files.
+    assert {platform: frozen_digest(platform) for platform in FROZEN} == FROZEN
+
+
+@pytest.mark.skipif(shutil.which("zstd") is None, reason="needs the zstd program")
+def test_each_archive_holds_the_published_scenes_to_the_byte(platform):
+    published, held = published_identities(platform), {}
+    tasks = {task["id"]: task for task in suite(platform)["tasks"]}
+    assert published.keys() == {scene_key(task, episode) for task in horizons(platform)
+                                for episode in range(suite(platform)["scenes_per_task"])}
+    archive = ROOT / "scene_bank" / f"{platform}.tar.zst"
+    packed = subprocess.Popen(["zstd", "-dcq", str(archive)], stdout=subprocess.PIPE)
+    with packed.stdout, tarfile.open(fileobj=packed.stdout, mode="r|") as unpacked:
+        for member in unpacked:
+            if member.isfile():
+                *where, task, episode, name = member.name.split("/")
+                assert where == ["official", platform]
+                held.setdefault((task, int(episode)), {})[name] = unpacked.extractfile(member).read()
+    assert packed.wait() == 0
+    for (task, episode), files in held.items():
+        record = json.loads(files["episode.json"])
+        assert record.pop("identity") == FrozenEpisode(**record).identity == published.pop(scene_key(task, episode))
+        assert (record["platform"], record["task"], record["episode_index"]) == (platform, task, episode)
+        assert record["scene_bank_id"] == suite(platform)["scene_bank_id"]
+        assert record["ep_meta_sha256"] == semantic_sha256(json.loads(files["ep_meta.json"]))
+        assert record["model_xml_sha256"] == bytes_digest(files["model.xml"])
+        assert record["state0_sha256"] == state_digest(np.load(io.BytesIO(files["state0.npy"])))
+        if platform == "libero":
+            assert not re.search(rb'="/', files["model.xml"])          # assets by name, whatever machine froze them
+            assert json.loads(files["ep_meta.json"])["bddl_file"] == "{suite}/{name}.bddl".format(**tasks[task])
+    assert not published
+
+
+def test_an_installed_simulator_other_than_the_frozen_one_is_refused():
+    frozen = horizons("robocasa365")
+    verify_against_platform(frozen, frozen.get)
+    with pytest.raises(FatalRunError, match=r"lacks \['CloseFridge'\] and adds \['New'\]"):
+        verify_against_platform({*frozen, "New"} - {"CloseFridge"}, frozen.get)
+    with pytest.raises(FatalRunError, match=r"horizons are not the frozen suite's: \{'CloseFridge': 7\}"):
+        verify_against_platform(frozen, lambda task: 7 if task == "CloseFridge" else frozen[task])
+
+    commit = suite("libero")["dataset"]["revision"]
+    fingerprint = {"packages": {"robosuite": "1.4.1", "mujoco": "3.2.3"},
+                   "simulation": {"libero_checkout": {"git_commit": commit, "git_worktree_dirty": False}}}
+    LiberoScene.check_installed(fingerprint)
+    for change, said in (({"packages": {"robosuite": "1.5.2", "mujoco": "3.2.3"}}, "needs robosuite 1.4.1"),
+                         ({"packages": {"robosuite": "1.4.1", "mujoco": "3.3.1"}}, "needs mujoco 3.2.3"),
+                         ({"simulation": {"libero_checkout": None}}, f"needs LIBERO {commit}"),
+                         ({"simulation": {"libero_checkout": {"git_commit": commit, "git_worktree_dirty": True}}},
+                          "from a clean checkout"),
+                         ({"simulation": {"libero_checkout": {"path": "/there", "git_commit": None,
+                                                              "git_worktree_dirty": None}}},
+                          "git names no commit for the LIBERO in /there")):
+        with pytest.raises(FatalRunError, match=re.escape(said)):
+            LiberoScene.check_installed({**fingerprint, **change})
+    commit = suite("robocasa365")["dataset"]["revision"]
+    fingerprint = {"packages": {"robosuite": "1.5.2", "mujoco": "3.3.1"}, "simulation": {"robocasa_commit": commit}}
+    for change, said in (({"packages": {"robosuite": "1.5.3", "mujoco": "3.3.1"}},
+                          "needs robosuite 1.5.2; this process imports 1.5.3"),
+                         ({"packages": {"robosuite": "1.5.2", "mujoco": None}}, "imports none"),
+                         ({"simulation": {"robocasa_commit": "f" * 40}}, f"needs RoboCasa {commit}"),
+                         ({"simulation": {"robocasa_commit": None}}, "one whose commit is not known, or that was")):
+        with pytest.raises(FatalRunError, match=re.escape(said)):
+            RoboCasaScene.check_installed({**fingerprint, **change})
+
+
+def test_an_adapter_names_the_platforms_cameras_state_and_actions(platform):
+    adapter = scene_adapter(platform)
+    assert sorted(adapter.CAMERA_KEYS) == sorted(CAMERAS[platform])
+    if platform == "libero":
+        assert adapter.CAMERA_KEYS == {camera: f"{camera}_image" for camera in CAMERAS[platform]}
+        assert adapter.STATE_LAYOUT == (("robot0_eef_pos", 3), ("robot0_eef_quat", 4), ("robot0_gripper_qpos", 2))
+        return
+    assert adapter.CAMERA_KEYS == {camera: f"video.{camera}" for camera in CAMERAS[platform]}
+    assert adapter.STATE_LAYOUT == (
+        ("state.end_effector_position_relative", 3), ("state.end_effector_rotation_relative", 4),
+        ("state.base_position", 3), ("state.base_rotation", 4), ("state.gripper_qpos", 2))
+    assert {name.partition(".")[2]: values.tolist() for name, values in convert_action(np.arange(12.0)).items()} == {
+        "end_effector_position": [0, 1, 2], "end_effector_rotation": [3, 4, 5], "gripper_close": [6],
+        "base_motion": [7, 8, 9, 10], "control_mode": [11]}
+
+
+# ---------------------------------------------------------------------------- RoboCasa's replay
+XML = '<mujoco><compiler angle="radian" inertiagrouprange="0 5"/></mujoco>'
+
+
+@pytest.fixture
+def kitchen():
+    """A fake kitchen whose state is not the scene's, and a frozen scene to put into it."""
+    state, meta = np.arange(24) / 7, {"lang": "open the drawer", "parts": [1]}
+    episode = SimpleNamespace(task="OpenDrawer", episode_index=0, episode_seed=7, state0_sha256=state_digest(state))
+    environment = simulators.Kitchen()
+    environment.reset()
+    return environment, (episode, meta, XML, state)
+
+
+def test_a_replay_puts_the_frozen_scene_into_a_simulator_that_has_run_others(kitchen):
+    environment, scene = kitchen
+    drawn = []
+    reset = environment.reset
+    environment.reset = lambda: (reset(), drawn.append(environment.state))
+    for _ in range(2):
+        environment.rng.uniform(size=5)                       # whatever ran before
+        assert restore_episode(environment, *scene) == scene[0].state0_sha256
+    assert np.array_equal(environment.state, scene[3])
+    # Each reset draws from the scene's seed, and the simulator edits a copy of the metadata.
+    assert np.array_equal(drawn[0], drawn[len(drawn) // 2]) and np.array_equal(
+        drawn[0], np.random.Generator(np.random.PCG64(7)).uniform(size=24))
+    assert scene[1] == {"lang": "open the drawer", "parts": [1]} and environment.ep_meta["edited"]
+
+
+def test_a_replay_that_is_not_the_frozen_scene_is_refused(kitchen):
+    environment, scene = kitchen
+    environment.model_timestep = 0.001
+    with pytest.raises(FatalRunError, match="model_timestep 0.001 is not the frozen model's timestep 0.002"):
+        restore_episode(environment, *scene)
+    environment.model_timestep = 0.002
+    environment.set_state_from_flattened = lambda state: None
+    with pytest.raises(ScenePairingError, match="OpenDrawer #0 landed on state"):
+        restore_episode(environment, *scene)
+
+
+def test_the_frozen_model_is_compiled_under_robosuites_settings():
+    settings = 'inertiagrouprange="0 0" autolimits="true"'
+    for tag in ('<compiler angle="radian"/>', f'<compiler angle="radian" {settings}/>',
+                '<compiler angle="radian" inertiagrouprange="0 5"/>'):
+        assert with_robosuite_compiler(f"<mujoco>{tag}</mujoco>") == (
+            f'<mujoco><compiler angle="radian" {settings}/></mujoco>')
+    with pytest.raises(ScenePairingError, match="has 0 compiler elements"):
+        with_robosuite_compiler("<mujoco/>")
+
+
+class Fixture:
+    """A kitchen fixture's Python side."""
+
+    def __init__(self, name, x, yaw=0.0, *, placed=True, free=False):
+        self.name, self._placement, self.joint_specs = name, {} if placed else None, [{}] if free else []
+        self.pos, self.euler, self.lid_closed_pos = np.array([x, 0.0, 1.0]), np.array([0.0, 0.0, yaw]), "a position"
+
+    def set_pos(self, pos):
+        self.pos = np.array(pos)
+
+    def set_euler(self, euler):
+        self.euler = np.array(euler)
+
+
+def freeze_bodies(environment, bodies):
+    """Give the kitchen's model a body ``{name}_main`` at each (x, yaw)."""
+    names = [f"{name}_main" for name in bodies]
+    environment.nbody, environment.body_id2name, environment.body_name2id = len(names), names.__getitem__, names.index
+    environment.data = SimpleNamespace(
+        body_xpos=np.array([[x, 0.0, 1.0] for x, _ in bodies.values()]),
+        body_xmat=np.array([[np.cos(yaw), -np.sin(yaw), 0, np.sin(yaw), np.cos(yaw), 0, 0, 0, 1]
+                            for _, yaw in bodies.values()]))
+
+
+def test_placed_fixtures_take_their_frozen_poses(kitchen):
+    """RoboCasa's reset places them anew before the frozen model is loaded."""
+    environment, scene = kitchen
+    environment.fixtures = {"toaster": Fixture("toaster", 1.0), "lid": Fixture("lid", 1.0, free=True),
+                            "counter": Fixture("counter", 1.0, placed=False)}
+    freeze_bodies(environment, {"toaster": (3.0, np.pi / 2), "lid": (3.0, 0.5), "counter": (3.0, 0.5)})
+    restore_episode(environment, *scene)
+    toaster, lid, counter = environment.fixtures.values()
+    assert (toaster.pos.tolist(), toaster.euler[2], toaster.lid_closed_pos) == ([3.0, 0.0, 1.0], np.pi / 2, None)
+    # A free joint is simulated, and the layout is the metadata's.
+    assert lid.pos[0] == counter.pos[0] == 1.0 and lid.lid_closed_pos == "a position"
+    environment.fixtures["plant"] = Fixture("plant", 1.0)
+    with pytest.raises(ScenePairingError, match="no body 'plant_main'"):
+        restore_episode(environment, *scene)
+
+
+def test_the_navigation_target_is_computed_from_the_frozen_poses(kitchen, monkeypatch):
+    environment, scene = kitchen
+    kinds = SimpleNamespace(DINING_COUNTER="dining", ISLAND="island", STOOL="stool")
+
+    class Counter(Fixture):
+        pass
+
+    modules = {name: SimpleNamespace(__spec__=None) for name in (
+        "robocasa", "robocasa.models", "robocasa.models.fixtures", "robocasa.utils", "robocasa.utils.env_utils",
+        "robocasa.utils.object_utils")}
+    modules["robocasa"].utils, modules["robocasa.utils"].object_utils = (
+        modules["robocasa.utils"], modules["robocasa.utils.object_utils"])
+    vars(modules["robocasa.models.fixtures"]).update(
+        {name: type(name, (), {}) for name in ("Fridge", "HousingCabinet", "Stove", "Stovetop")}, Counter=Counter,
+        FixtureType=kinds, fixture_is_type=lambda fixture, kind: kind in fixture.name)
+    modules["robocasa.utils.object_utils"].point_in_fixture = lambda point, fixture, only_2d: "ground" in fixture.name
+    vars(modules["robocasa.utils.env_utils"]).update(
+        compute_robot_base_placement_pose=lambda env, target: (target.pos - 0.2, target.euler),
+        get_island_group_counter_names=lambda env: ["ground_island"])
+    for name, module in modules.items():
+        monkeypatch.setitem(sys.modules, name, module)
+    target = Fixture("stove_target", 1.0)
+    environment.target_fixture, environment.target_pos, environment.target_ori = target, None, None
+    environment.fixtures = {"ground_island": Counter("ground_island", 5.0, placed=False), "a_stool": Fixture(
+        "a_stool", 6.0, placed=False)}
+    frozen = {"stove_target": (3.0, 0.5), "ground_island": (5.0, 0.0), "a_stool": (6.0, 0.0)}
+    freeze_bodies(environment, frozen)
+    restore_episode(environment, *scene)
+    assert environment.target_pos[0] == pytest.approx(2.8) and environment.target_ori[2] == pytest.approx(0.5)
+    # What the pose is measured from has to stand where the frozen model has it.
+    for name in ("ground_island", "a_stool"):
+        freeze_bodies(environment, {**frozen, name: (4.0, 0.0)})
+        with pytest.raises(ScenePairingError, match=f"{name} is not where the frozen model has it"):
+            restore_episode(environment, *scene)
+
+
+def test_an_episode_is_observed_as_the_platforms_own_reset_does():
+    done = []
+    inner = SimpleNamespace(
+        _obs_cache={"old": 1}, _observables={"a": SimpleNamespace(reset=lambda: done.append("reset"))},
+        _get_observations=lambda force_update: done.append((force_update, dict(inner._obs_cache))))
+    observe_as_reset(inner)
+    assert done == ["reset", (True, {})]
+
+
+# ---------------------------------------------------------------------------- LIBERO's replay
+@pytest.fixture
+def libero(bench):
+    """LIBERO's stand-in installed in this process, and a frozen scene of it."""
+    before = dict(sys.modules)
+    simulators.install(bench.site)
+    try:
+        directory = bench.bank / "official" / "libero" / "libero_spatial_00" / "0000"
+        record = json.loads((directory / "episode.json").read_text())
+        del record["identity"]
+        yield (FrozenEpisode(**record), json.loads((directory / "ep_meta.json").read_text()),
+               (directory / "model.xml").read_text(), np.load(directory / "state0.npy"))
+    finally:
+        for name in simulators.INSTALLED:
+            sys.modules.pop(name)
+        sys.modules.update({name: before[name] for name in simulators.INSTALLED if name in before})
+
+
+@pytest.mark.parametrize("part, breaks", [
+    ("fixture poses", lambda env: setattr(env, "seed", lambda seed: None)),
+    ("model", lambda env: setattr(env.model, "get_xml", lambda: "<mujoco/>")),
+    ("initial state", lambda env: setattr(env, "set_init_state", lambda state: setattr(env, "state", state + 1))),
+    ("settled state", lambda env: setattr(env, "step", lambda action: (env.state.__iadd__(1), 0, 0, {}))),
+])
+def test_a_libero_replay_is_held_to_every_part_of_its_frozen_scene(libero, part, breaks):
+    whole = LiberoScene(make_environment(libero[1]), *libero)
+    first, again = whole.reset(1), whole.reset(1)               # a new simulator for every reset
+    assert np.array_equal(first.cameras["agentview"], again.cameras["agentview"]) and first.step == 0
+    environment = make_environment(libero[1])
+    breaks(environment)
+    with pytest.raises(ScenePairingError, match=f"its {part} "):
+        LiberoScene(environment, *libero).reset(1)
+
+
+def test_a_libero_replay_names_the_versions_that_differ(libero, monkeypatch):
+    environment = make_environment(libero[1])
+    environment.model.get_xml = lambda: "<mujoco/>"
+    for mujoco, said in (("3.3.1", r"\): the scenes were frozen on mujoco 3\.2\.3, not 3\.3\.1$"), ("3.2.3", r"\)$")):
+        monkeypatch.setattr("mail_bench.platforms.libero.installed_version",
+                            {"robosuite": "1.4.1", "mujoco": mujoco}.get)
+        with pytest.raises(ScenePairingError, match=said):
+            LiberoScene(environment, *libero).reset(1)
+
+
+def test_an_observation_is_what_the_simulator_shows_at_its_step(libero):
+    environment, shown = make_environment(libero[1]), []
+    step = environment.step
+    environment.step = lambda action: shown.append(step(action)) or shown[-1]
+    scene = LiberoScene(environment, *libero)
+    for look in (lambda: scene.reset(1), lambda: scene.step(np.zeros(7)).observation):
+        seen = look()
+        raw, at = shown[-1][0], dict.fromkeys(CAMERAS["libero"], seen.step)
+        assert all(np.array_equal(seen.cameras[camera], raw[key]) for camera, key in scene.CAMERA_KEYS.items())
+        assert seen.robot_state.dtype == np.float32 and np.array_equal(
+            seen.robot_state, np.concatenate([raw[key] for key, _ in scene.STATE_LAYOUT]).astype(np.float32))
+        assert seen.language == libero[1]["language"] and seen.sequence_id == seen.source_step == at
+        assert seen.capture_time_ms == seen.arrival_time_ms == {camera: 50.0 * step for camera, step in at.items()}
+
+
+def test_an_installed_task_or_control_rate_other_than_the_frozen_one_is_refused(libero, monkeypatch):
+    with pytest.raises(ScenePairingError, match="the installed .* is not the frozen one"):
+        make_environment({**libero[1], "bddl_sha256": "0" * 64})
+    with monkeypatch.context() as patch, pytest.raises(ValueError, match="the simulator publishes a state of"):
+        patch.setattr(LiberoScene, "STATE_LAYOUT", (("robot0_eef_pos", 3), ("robot0_eef_quat", 3)))
+        LiberoScene(make_environment(libero[1]), *libero).reset(1)
+    monkeypatch.setattr(simulators.LiberoEnv, "control_freq", 10)
+    with pytest.raises(FatalRunError, match="controls at 10 Hz, the frozen suite at 20 Hz"):
+        LiberoScene(make_environment(libero[1]), *libero)
+
+
+def test_a_failed_placement_is_tried_again_and_any_other_error_is_not(monkeypatch):
+    errors = SimpleNamespace(RandomizationError=type("RandomizationError", (Exception,), {}))
+    for name in ("robosuite", "robosuite.utils"):
+        monkeypatch.setitem(sys.modules, name, SimpleNamespace())
+    monkeypatch.setitem(sys.modules, "robosuite.utils.errors", errors)
+    left = [errors.RandomizationError()] * 99
+
+    def reset():
+        if left:
+            raise left.pop()
+
+    environment = SimpleNamespace(env=SimpleNamespace(reset=reset))
+    hard_reset(environment)
+    left += [errors.RandomizationError()] * 100
+    with pytest.raises(errors.RandomizationError):
+        hard_reset(environment)
+    left[:] = [ValueError()] * 2
+    with pytest.raises(ValueError):
+        hard_reset(environment)
+    assert len(left) == 1
+
+
+def test_a_models_paths_are_named_by_what_is_installed_there(tmp_path):
+    (tmp_path / "real").mkdir()
+    (tmp_path / "link").symlink_to(tmp_path / "real")
+    roots = {"$ROBOSUITE": str(tmp_path / "link"), "$LIBERO_ASSETS": str(tmp_path / "assets")}
+    xml = f'<a file="{tmp_path}/link/x"/><a file="{tmp_path}/real/y"/><a file="{tmp_path}/assets/z"/>'
+    assert normalised_model_xml(xml, roots) == (
+        '<a file="$ROBOSUITE/x"/><a file="$ROBOSUITE/y"/><a file="$LIBERO_ASSETS/z"/>')
+    with pytest.raises(SceneBankError, match='keeps an absolute path in file="/other/x"'):
+        normalised_model_xml('<a file="/other/x"/>', roots)
+
+
+def test_robosuites_own_settings_are_the_restores(tmp_path, monkeypatch):
+    monkeypatch.setitem(sys.modules, "robosuite", SimpleNamespace())
+    monkeypatch.setitem(sys.modules, "robosuite.models", SimpleNamespace(assets_root=str(tmp_path)))
+    (tmp_path / "base.xml").write_text('<mujoco><compiler inertiagrouprange="0 0" autolimits="true"/></mujoco>')
+    require_robosuite_compiler()
+    (tmp_path / "base.xml").write_text('<mujoco><compiler inertiagrouprange="0 1" autolimits="true"/></mujoco>')
+    with pytest.raises(FatalRunError, match="'inertiagrouprange': '0 1'"):
+        require_robosuite_compiler()

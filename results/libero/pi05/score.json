@@ -1,0 +1,788 @@
+{
+  "name": "MAIL-Bench LIBERO score",
+  "platform": "libero",
+  "suite": "libero",
+  "track": null,
+  "grid": {
+    "fault_mode": "hard_missing",
+    "onsets": [
+      0.3,
+      0.45,
+      0.6
+    ],
+    "lengths_ms": [],
+    "available_rate": null
+  },
+  "official": true,
+  "not_official_because": [],
+  "S_U": 0.4135000000000001,
+  "S_MAIL": 0.42009027777777785,
+  "tasks": [
+    {
+      "task": "libero_10_00",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 1,
+        "agentview_missing@0.45": 4,
+        "agentview_missing@0.60": 7,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.22000000000000003,
+      "S_MAIL": 0.22000000000000003
+    },
+    {
+      "task": "libero_10_01",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 7,
+        "agentview_missing@0.45": 8,
+        "agentview_missing@0.60": 10,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.35,
+      "S_MAIL": 0.35
+    },
+    {
+      "task": "libero_10_02",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 0,
+        "agentview_missing@0.45": 1,
+        "agentview_missing@0.60": 6,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.16999999999999998,
+      "S_MAIL": 0.16999999999999998
+    },
+    {
+      "task": "libero_10_03",
+      "scenes": 10,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 2,
+        "wrist_missing@0.60": 1,
+        "agentview_missing@0.30": 3,
+        "agentview_missing@0.45": 4,
+        "agentview_missing@0.60": 9,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.29,
+      "S_MAIL": 0.31222222222222223
+    },
+    {
+      "task": "libero_10_04",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 0,
+        "agentview_missing@0.45": 0,
+        "agentview_missing@0.60": 3,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.13,
+      "S_MAIL": 0.13
+    },
+    {
+      "task": "libero_10_05",
+      "scenes": 10,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@0.30": 2,
+        "wrist_missing@0.45": 7,
+        "wrist_missing@0.60": 7,
+        "agentview_missing@0.30": 2,
+        "agentview_missing@0.45": 5,
+        "agentview_missing@0.60": 6,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.38,
+      "S_MAIL": 0.41222222222222216
+    },
+    {
+      "task": "libero_10_06",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 8,
+        "agentview_missing@0.45": 9,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.35,
+      "S_MAIL": 0.35
+    },
+    {
+      "task": "libero_10_07",
+      "scenes": 10,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 2,
+        "agentview_missing@0.45": 7,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.26,
+      "S_MAIL": 0.27888888888888885
+    },
+    {
+      "task": "libero_10_08",
+      "scenes": 10,
+      "healthy_successes": 6,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 0,
+        "agentview_missing@0.45": 0,
+        "agentview_missing@0.60": 0,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.06,
+      "S_MAIL": 0.06
+    },
+    {
+      "task": "libero_10_09",
+      "scenes": 10,
+      "healthy_successes": 8,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 0,
+        "agentview_missing@0.45": 3,
+        "agentview_missing@0.60": 4,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.15,
+      "S_MAIL": 0.1675
+    },
+    {
+      "task": "libero_goal_00",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 1,
+        "agentview_missing@0.30": 8,
+        "agentview_missing@0.45": 8,
+        "agentview_missing@0.60": 10,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 1
+      },
+      "S_U": 0.38,
+      "S_MAIL": 0.38
+    },
+    {
+      "task": "libero_goal_01",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 5,
+        "wrist_missing@0.60": 10,
+        "agentview_missing@0.30": 9,
+        "agentview_missing@0.45": 9,
+        "agentview_missing@0.60": 10,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.53,
+      "S_MAIL": 0.53
+    },
+    {
+      "task": "libero_goal_02",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 9,
+        "wrist_missing@0.60": 10,
+        "agentview_missing@0.30": 8,
+        "agentview_missing@0.45": 9,
+        "agentview_missing@0.60": 9,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.5599999999999999,
+      "S_MAIL": 0.5599999999999999
+    },
+    {
+      "task": "libero_goal_03",
+      "scenes": 10,
+      "healthy_successes": 8,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 1,
+        "agentview_missing@0.30": 2,
+        "agentview_missing@0.45": 3,
+        "agentview_missing@0.60": 6,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.2,
+      "S_MAIL": 0.22999999999999998
+    },
+    {
+      "task": "libero_goal_04",
+      "scenes": 10,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 9,
+        "wrist_missing@0.60": 9,
+        "agentview_missing@0.30": 9,
+        "agentview_missing@0.45": 8,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.52,
+      "S_MAIL": 0.5677777777777778
+    },
+    {
+      "task": "libero_goal_05",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 8,
+        "wrist_missing@0.60": 9,
+        "agentview_missing@0.30": 5,
+        "agentview_missing@0.45": 5,
+        "agentview_missing@0.60": 2,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 2,
+        "all_vision_missing@0.60": 1
+      },
+      "S_U": 0.43000000000000005,
+      "S_MAIL": 0.43000000000000005
+    },
+    {
+      "task": "libero_goal_06",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 1,
+        "wrist_missing@0.60": 3,
+        "agentview_missing@0.30": 10,
+        "agentview_missing@0.45": 9,
+        "agentview_missing@0.60": 7,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.4,
+      "S_MAIL": 0.4
+    },
+    {
+      "task": "libero_goal_07",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 8,
+        "wrist_missing@0.45": 10,
+        "wrist_missing@0.60": 10,
+        "agentview_missing@0.30": 10,
+        "agentview_missing@0.45": 10,
+        "agentview_missing@0.60": 10,
+        "all_vision_missing@0.30": 10,
+        "all_vision_missing@0.45": 10,
+        "all_vision_missing@0.60": 10
+      },
+      "S_U": 0.9800000000000001,
+      "S_MAIL": 0.9800000000000001
+    },
+    {
+      "task": "libero_goal_08",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 2,
+        "wrist_missing@0.60": 8,
+        "agentview_missing@0.30": 10,
+        "agentview_missing@0.45": 10,
+        "agentview_missing@0.60": 10,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.5,
+      "S_MAIL": 0.5
+    },
+    {
+      "task": "libero_goal_09",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 1,
+        "wrist_missing@0.60": 10,
+        "agentview_missing@0.30": 3,
+        "agentview_missing@0.45": 4,
+        "agentview_missing@0.60": 1,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.29000000000000004,
+      "S_MAIL": 0.29000000000000004
+    },
+    {
+      "task": "libero_object_00",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 8,
+        "wrist_missing@0.60": 7,
+        "agentview_missing@0.30": 7,
+        "agentview_missing@0.45": 5,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 1,
+        "all_vision_missing@0.60": 1
+      },
+      "S_U": 0.48,
+      "S_MAIL": 0.48
+    },
+    {
+      "task": "libero_object_01",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 2,
+        "wrist_missing@0.60": 5,
+        "agentview_missing@0.30": 10,
+        "agentview_missing@0.45": 10,
+        "agentview_missing@0.60": 9,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.45999999999999996,
+      "S_MAIL": 0.45999999999999996
+    },
+    {
+      "task": "libero_object_02",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 9,
+        "wrist_missing@0.60": 10,
+        "agentview_missing@0.30": 7,
+        "agentview_missing@0.45": 5,
+        "agentview_missing@0.60": 6,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.4699999999999999,
+      "S_MAIL": 0.4699999999999999
+    },
+    {
+      "task": "libero_object_03",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 5,
+        "wrist_missing@0.60": 9,
+        "agentview_missing@0.30": 9,
+        "agentview_missing@0.45": 10,
+        "agentview_missing@0.60": 9,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.52,
+      "S_MAIL": 0.52
+    },
+    {
+      "task": "libero_object_04",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 7,
+        "wrist_missing@0.45": 10,
+        "wrist_missing@0.60": 10,
+        "agentview_missing@0.30": 8,
+        "agentview_missing@0.45": 7,
+        "agentview_missing@0.60": 10,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.62,
+      "S_MAIL": 0.62
+    },
+    {
+      "task": "libero_object_05",
+      "scenes": 10,
+      "healthy_successes": 8,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 7,
+        "wrist_missing@0.60": 8,
+        "agentview_missing@0.30": 7,
+        "agentview_missing@0.45": 8,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.45999999999999996,
+      "S_MAIL": 0.5549999999999999
+    },
+    {
+      "task": "libero_object_06",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 8,
+        "wrist_missing@0.60": 9,
+        "agentview_missing@0.30": 8,
+        "agentview_missing@0.45": 9,
+        "agentview_missing@0.60": 9,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.53,
+      "S_MAIL": 0.53
+    },
+    {
+      "task": "libero_object_07",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 10,
+        "wrist_missing@0.60": 10,
+        "agentview_missing@0.30": 9,
+        "agentview_missing@0.45": 9,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.5700000000000001,
+      "S_MAIL": 0.5700000000000001
+    },
+    {
+      "task": "libero_object_08",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 3,
+        "wrist_missing@0.60": 4,
+        "agentview_missing@0.30": 10,
+        "agentview_missing@0.45": 10,
+        "agentview_missing@0.60": 9,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.4699999999999999,
+      "S_MAIL": 0.4699999999999999
+    },
+    {
+      "task": "libero_object_09",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 8,
+        "wrist_missing@0.60": 10,
+        "agentview_missing@0.30": 9,
+        "agentview_missing@0.45": 6,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.51,
+      "S_MAIL": 0.51
+    },
+    {
+      "task": "libero_spatial_00",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 3,
+        "wrist_missing@0.60": 10,
+        "agentview_missing@0.30": 10,
+        "agentview_missing@0.45": 9,
+        "agentview_missing@0.60": 10,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.5199999999999999,
+      "S_MAIL": 0.5199999999999999
+    },
+    {
+      "task": "libero_spatial_01",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 3,
+        "agentview_missing@0.30": 9,
+        "agentview_missing@0.45": 7,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.37,
+      "S_MAIL": 0.37
+    },
+    {
+      "task": "libero_spatial_02",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 6,
+        "wrist_missing@0.60": 8,
+        "agentview_missing@0.30": 10,
+        "agentview_missing@0.45": 10,
+        "agentview_missing@0.60": 9,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.53,
+      "S_MAIL": 0.53
+    },
+    {
+      "task": "libero_spatial_03",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 1,
+        "wrist_missing@0.60": 4,
+        "agentview_missing@0.30": 9,
+        "agentview_missing@0.45": 8,
+        "agentview_missing@0.60": 7,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.39,
+      "S_MAIL": 0.39
+    },
+    {
+      "task": "libero_spatial_04",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 2,
+        "wrist_missing@0.45": 5,
+        "wrist_missing@0.60": 4,
+        "agentview_missing@0.30": 3,
+        "agentview_missing@0.45": 1,
+        "agentview_missing@0.60": 4,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.29000000000000004,
+      "S_MAIL": 0.29000000000000004
+    },
+    {
+      "task": "libero_spatial_05",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 10,
+        "wrist_missing@0.60": 10,
+        "agentview_missing@0.30": 1,
+        "agentview_missing@0.45": 2,
+        "agentview_missing@0.60": 7,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.41000000000000003,
+      "S_MAIL": 0.41000000000000003
+    },
+    {
+      "task": "libero_spatial_06",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 1,
+        "wrist_missing@0.60": 10,
+        "agentview_missing@0.30": 4,
+        "agentview_missing@0.45": 8,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.41,
+      "S_MAIL": 0.41
+    },
+    {
+      "task": "libero_spatial_07",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 9,
+        "wrist_missing@0.45": 9,
+        "wrist_missing@0.60": 10,
+        "agentview_missing@0.30": 0,
+        "agentview_missing@0.45": 3,
+        "agentview_missing@0.60": 7,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.48,
+      "S_MAIL": 0.48
+    },
+    {
+      "task": "libero_spatial_08",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 5,
+        "agentview_missing@0.30": 10,
+        "agentview_missing@0.45": 10,
+        "agentview_missing@0.60": 7,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.42000000000000004,
+      "S_MAIL": 0.42000000000000004
+    },
+    {
+      "task": "libero_spatial_09",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 7,
+        "wrist_missing@0.60": 6,
+        "agentview_missing@0.30": 6,
+        "agentview_missing@0.45": 9,
+        "agentview_missing@0.60": 10,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.48,
+      "S_MAIL": 0.48
+    }
+  ],
+  "one_checkpoint_per_suite": false,
+  "evaluation_scenes_used": "not recorded",
+  "measurement_identity": {
+    "method_id": "pi05_libero",
+    "checkpoint_hash": "b963f72ac1f5967455db2123ab006767b307f096d6e71a4bba5a7f40fbcbe5c5",
+    "method_config_hash": "c362819304e19f3c76f3faea8875965bf69713d9c49aaa182180c0eee0ec2a16",
+    "runner_config_hash": "29afd972e4d501039c7503e6a3d85f0286e3c81888a931847d71277def0e76ee",
+    "dataset_authorization_hash": "22fe99671c8d04bc0c17ca2ab981fdae11ab151c24c1ae335c2f5e78f8d4be20"
+  },
+  "cells_that_raised": {
+    "healthy": {},
+    "fault": {}
+  },
+  "cells_without_fault_exposure": 0,
+  "fault_exposure_medians": {
+    "faulted_observations_consumed": 38.0,
+    "post_fault_action_steps": 190.0,
+    "max_actions_after_fault_query": 5.0,
+    "native_action_chunk_length": 10.0,
+    "mean_query_interval": 4.916666666666667,
+    "post_onset_query_count": 38.0
+  },
+  "completion_steps": {
+    "pairs": 1268,
+    "median_delay": 16.0,
+    "median_relative_delay": 0.1378701108809553
+  },
+  "benchmark_version": "1.1.0",
+  "suites": {
+    "libero_spatial": {
+      "S_U": 0.43000000000000005,
+      "S_MAIL": 0.43000000000000005
+    },
+    "libero_object": {
+      "S_U": 0.509,
+      "S_MAIL": 0.5185
+    },
+    "libero_goal": {
+      "S_U": 0.479,
+      "S_MAIL": 0.48677777777777786
+    },
+    "libero_10": {
+      "S_U": 0.23600000000000004,
+      "S_MAIL": 0.24508333333333338
+    }
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "name": "MAIL-Bench freeze score",
+  "platform": "robocasa365",
+  "suite": "atomic_seen",
+  "track": "freeze",
+  "grid": {
+    "fault_mode": "freeze",
+    "onsets": [
+      0.3,
+      0.45,
+      0.6
+    ],
+    "lengths_ms": [],
+    "available_rate": null
+  },
+  "official": true,
+  "not_official_because": [],
+  "S_U": 0.16166666666666674,
+  "S_MAIL": 0.3023498510439115,
+  "tasks": [
+    {
+      "task": "CloseBlenderLid",
+      "scenes": 50,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 1,
+        "agentview_missing@0.45": 1,
+        "agentview_missing@0.60": 2,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.028000000000000004,
+      "S_MAIL": 0.06000000000000001
+    },
+    {
+      "task": "CloseFridge",
+      "scenes": 50,
+      "healthy_successes": 34,
+      "successes": {
+        "wrist_missing@0.30": 18,
+        "wrist_missing@0.45": 23,
+        "wrist_missing@0.60": 25,
+        "agentview_missing@0.30": 4,
+        "agentview_missing@0.45": 9,
+        "agentview_missing@0.60": 19,
+        "all_vision_missing@0.30": 2,
+        "all_vision_missing@0.45": 2,
+        "all_vision_missing@0.60": 10
+      },
+      "S_U": 0.29200000000000004,
+      "S_MAIL": 0.39741176470588235
+    },
+    {
+      "task": "CloseToasterOvenDoor",
+      "scenes": 50,
+      "healthy_successes": 21,
+      "successes": {
+        "wrist_missing@0.30": 7,
+        "wrist_missing@0.45": 14,
+        "wrist_missing@0.60": 17,
+        "agentview_missing@0.30": 4,
+        "agentview_missing@0.45": 9,
+        "agentview_missing@0.60": 13,
+        "all_vision_missing@0.30": 3,
+        "all_vision_missing@0.45": 5,
+        "all_vision_missing@0.60": 9
+      },
+      "S_U": 0.20400000000000001,
+      "S_MAIL": 0.42771428571428566
+    },
+    {
+      "task": "CoffeeSetupMug",
+      "scenes": 50,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 1,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 1,
+        "agentview_missing@0.45": 2,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.041999999999999996,
+      "S_MAIL": 0.15133333333333332
+    },
+    {
+      "task": "NavigateKitchen",
+      "scenes": 50,
+      "healthy_successes": 3,
+      "successes": {
+        "wrist_missing@0.30": 2,
+        "wrist_missing@0.45": 2,
+        "wrist_missing@0.60": 1,
+        "agentview_missing@0.30": 0,
+        "agentview_missing@0.45": 0,
+        "agentview_missing@0.60": 0,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 1,
+        "all_vision_missing@0.60": 1
+      },
+      "S_U": 0.02,
+      "S_MAIL": 0.23933333333333331
+    },
+    {
+      "task": "OpenCabinet",
+      "scenes": 50,
+      "healthy_successes": 29,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 8,
+        "wrist_missing@0.60": 7,
+        "agentview_missing@0.30": 7,
+        "agentview_missing@0.45": 6,
+        "agentview_missing@0.60": 12,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 2,
+        "all_vision_missing@0.60": 2
+      },
+      "S_U": 0.148,
+      "S_MAIL": 0.21317241379310342
+    },
+    {
+      "task": "OpenDrawer",
+      "scenes": 50,
+      "healthy_successes": 25,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 1,
+        "agentview_missing@0.30": 18,
+        "agentview_missing@0.45": 20,
+        "agentview_missing@0.60": 24,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.176,
+      "S_MAIL": 0.302
+    },
+    {
+      "task": "OpenStandMixerHead",
+      "scenes": 50,
+      "healthy_successes": 29,
+      "successes": {
+        "wrist_missing@0.30": 23,
+        "wrist_missing@0.45": 27,
+        "wrist_missing@0.60": 28,
+        "agentview_missing@0.30": 23,
+        "agentview_missing@0.45": 26,
+        "agentview_missing@0.60": 25,
+        "all_vision_missing@0.30": 10,
+        "all_vision_missing@0.45": 22,
+        "all_vision_missing@0.60": 25
+      },
+      "S_U": 0.476,
+      "S_MAIL": 0.7786896551724138
+    },
+    {
+      "task": "PickPlaceCounterToCabinet",
+      "scenes": 50,
+      "healthy_successes": 41,
+      "successes": {
+        "wrist_missing@0.30": 6,
+        "wrist_missing@0.45": 20,
+        "wrist_missing@0.60": 21,
+        "agentview_missing@0.30": 6,
+        "agentview_missing@0.45": 10,
+        "agentview_missing@0.60": 22,
+        "all_vision_missing@0.30": 1,
+        "all_vision_missing@0.45": 6,
+        "all_vision_missing@0.60": 14
+      },
+      "S_U": 0.294,
+      "S_MAIL": 0.34053658536585363
+    },
+    {
+      "task": "PickPlaceCounterToStove",
+      "scenes": 50,
+      "healthy_successes": 34,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 7,
+        "wrist_missing@0.60": 4,
+        "agentview_missing@0.30": 4,
+        "agentview_missing@0.45": 1,
+        "agentview_missing@0.60": 2,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.10400000000000001,
+      "S_MAIL": 0.12094117647058825
+    },
+    {
+      "task": "PickPlaceDrawerToCounter",
+      "scenes": 50,
+      "healthy_successes": 21,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 2,
+        "agentview_missing@0.30": 2,
+        "agentview_missing@0.45": 3,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 1
+      },
+      "S_U": 0.074,
+      "S_MAIL": 0.11819047619047618
+    },
+    {
+      "task": "PickPlaceSinkToCounter",
+      "scenes": 50,
+      "healthy_successes": 39,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 6,
+        "wrist_missing@0.60": 16,
+        "agentview_missing@0.30": 0,
+        "agentview_missing@0.45": 0,
+        "agentview_missing@0.60": 4,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.13199999999999998,
+      "S_MAIL": 0.14723076923076922
+    },
+    {
+      "task": "PickPlaceToasterToCounter",
+      "scenes": 50,
+      "healthy_successes": 36,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 8,
+        "wrist_missing@0.60": 5,
+        "agentview_missing@0.30": 0,
+        "agentview_missing@0.45": 0,
+        "agentview_missing@0.60": 5,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 1,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.11200000000000002,
+      "S_MAIL": 0.12755555555555556
+    },
+    {
+      "task": "SlideDishwasherRack",
+      "scenes": 50,
+      "healthy_successes": 21,
+      "successes": {
+        "wrist_missing@0.30": 10,
+        "wrist_missing@0.45": 15,
+        "wrist_missing@0.60": 18,
+        "agentview_missing@0.30": 8,
+        "agentview_missing@0.45": 15,
+        "agentview_missing@0.60": 14,
+        "all_vision_missing@0.30": 2,
+        "all_vision_missing@0.45": 9,
+        "all_vision_missing@0.60": 12
+      },
+      "S_U": 0.248,
+      "S_MAIL": 0.5324761904761904
+    },
+    {
+      "task": "TurnOffStove",
+      "scenes": 50,
+      "healthy_successes": 8,
+      "successes": {
+        "wrist_missing@0.30": 0,
+        "wrist_missing@0.45": 1,
+        "wrist_missing@0.60": 2,
+        "agentview_missing@0.30": 5,
+        "agentview_missing@0.45": 7,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 1,
+        "all_vision_missing@0.60": 2
+      },
+      "S_U": 0.06800000000000002,
+      "S_MAIL": 0.341
+    },
+    {
+      "task": "TurnOnElectricKettle",
+      "scenes": 50,
+      "healthy_successes": 21,
+      "successes": {
+        "wrist_missing@0.30": 10,
+        "wrist_missing@0.45": 17,
+        "wrist_missing@0.60": 17,
+        "agentview_missing@0.30": 12,
+        "agentview_missing@0.45": 17,
+        "agentview_missing@0.60": 19,
+        "all_vision_missing@0.30": 10,
+        "all_vision_missing@0.45": 9,
+        "all_vision_missing@0.60": 14
+      },
+      "S_U": 0.2920000000000001,
+      "S_MAIL": 0.6372380952380953
+    },
+    {
+      "task": "TurnOnMicrowave",
+      "scenes": 50,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 1,
+        "wrist_missing@0.60": 2,
+        "agentview_missing@0.30": 1,
+        "agentview_missing@0.45": 4,
+        "agentview_missing@0.60": 5,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 2,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.052000000000000005,
+      "S_MAIL": 0.18
+    },
+    {
+      "task": "TurnOnSinkFaucet",
+      "scenes": 50,
+      "healthy_successes": 19,
+      "successes": {
+        "wrist_missing@0.30": 5,
+        "wrist_missing@0.45": 0,
+        "wrist_missing@0.60": 2,
+        "agentview_missing@0.30": 13,
+        "agentview_missing@0.45": 13,
+        "agentview_missing@0.60": 15,
+        "all_vision_missing@0.30": 5,
+        "all_vision_missing@0.45": 1,
+        "all_vision_missing@0.60": 1
+      },
+      "S_U": 0.148,
+      "S_MAIL": 0.3274736842105263
+    }
+  ],
+  "one_checkpoint_per_suite": false,
+  "evaluation_scenes_used": "none",
+  "measurement_identity": {
+    "method_id": "groot_n1_5_robocasa",
+    "checkpoint_hash": "bfbedfff92a2aace210c3db34d192ba7a53997ad38abb82dfe8a3f110e78d25a",
+    "method_config_hash": "ae98936c18667a53e1b2cfc11184e13c4b2fed71ec1a9824fc3ec07bc3ae82cf",
+    "runner_config_hash": "566ad427c29585924ac2ec3e3338a19d47b73e51d6adb452162672501bf25dac",
+    "dataset_authorization_hash": "aac2ed82fa99aedaa641f85e6cebe28b1569f0fe4376783f0012c4e9e4ee9bf1"
+  },
+  "cells_that_raised": {
+    "healthy": {},
+    "fault": {}
+  },
+  "cells_without_fault_exposure": 20,
+  "fault_exposure_medians": {
+    "faulted_observations_consumed": 31.0,
+    "post_fault_action_steps": 490.0,
+    "max_actions_after_fault_query": 16.0,
+    "native_action_chunk_length": 16.0,
+    "mean_query_interval": 15.789473684210526,
+    "post_onset_query_count": 31.0
+  },
+  "completion_steps": {
+    "pairs": 1025,
+    "median_delay": 15.0,
+    "median_relative_delay": 0.07766990291262135
+  },
+  "benchmark_version": "1.1.0"
+}

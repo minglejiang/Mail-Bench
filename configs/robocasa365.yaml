@@ -1,0 +1,34 @@
+# RoboCasa365 Atomic-Seen, frozen: its tasks with their horizons in control steps, and fifty scenes each.
+suite_id: atomic_seen
+scene_bank_id: mail_robocasa_atomic_seen_v1
+scenes_per_task: 50
+control_hz: 20
+
+# The versions that the scenes were frozen on.
+dataset:
+  id: robocasa
+  revision: a07e365c958c4216cd6bbd5f30b47f09a65c6f00
+  inventory_sha256: 4ed564dd8a525172dc0195e40ac882521c82b7978ee15f341822621488b00b22
+  accessed_on: '2026-08-30'
+robosuite_version: 1.5.2
+mujoco_version: 3.3.1
+
+tasks:
+  - {id: CloseBlenderLid,           horizon: 900}
+  - {id: CloseFridge,               horizon: 900}
+  - {id: CloseToasterOvenDoor,      horizon: 450}
+  - {id: CoffeeSetupMug,            horizon: 600}
+  - {id: NavigateKitchen,           horizon: 450}
+  - {id: OpenCabinet,               horizon: 1050}
+  - {id: OpenDrawer,                horizon: 750}
+  - {id: OpenStandMixerHead,        horizon: 450}
+  - {id: PickPlaceCounterToCabinet, horizon: 750}
+  - {id: PickPlaceCounterToStove,   horizon: 600}
+  - {id: PickPlaceDrawerToCounter,  horizon: 750}
+  - {id: PickPlaceSinkToCounter,    horizon: 900}
+  - {id: PickPlaceToasterToCounter, horizon: 600}
+  - {id: SlideDishwasherRack,       horizon: 450}
+  - {id: TurnOffStove,              horizon: 750}
+  - {id: TurnOnElectricKettle,      horizon: 450}
+  - {id: TurnOnMicrowave,           horizon: 450}
+  - {id: TurnOnSinkFaucet,          horizon: 600}

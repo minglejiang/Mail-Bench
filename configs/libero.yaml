@@ -1,0 +1,57 @@
+# LIBERO's four suites, frozen: ten tasks each with their horizons in control steps, and ten scenes each.
+suite_id: mail_bench_v11_libero
+scene_bank_id: mail_libero_v1
+scenes_per_task: 10
+control_hz: 20
+camera_resolution: 256
+
+# The versions that the scenes were frozen on.
+dataset:
+  id: libero
+  revision: f78abd68ee283de9f9be3c8f7e2a9ad60246e95c
+  inventory_sha256: 070a9f5a6291e5d859d81e44eaa650e09b32f48d9daec688513455fc6773d4e5
+  accessed_on: '2026-11-08'
+robosuite_version: 1.4.1
+mujoco_version: 3.2.3
+
+tasks:
+  - {id: libero_spatial_00, suite: libero_spatial, horizon: 220, name: pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate}
+  - {id: libero_spatial_01, suite: libero_spatial, horizon: 220, name: pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate}
+  - {id: libero_spatial_02, suite: libero_spatial, horizon: 220, name: pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate}
+  - {id: libero_spatial_03, suite: libero_spatial, horizon: 220, name: pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate}
+  - {id: libero_spatial_04, suite: libero_spatial, horizon: 220, name: pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate}
+  - {id: libero_spatial_05, suite: libero_spatial, horizon: 220, name: pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate}
+  - {id: libero_spatial_06, suite: libero_spatial, horizon: 220, name: pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate}
+  - {id: libero_spatial_07, suite: libero_spatial, horizon: 220, name: pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate}
+  - {id: libero_spatial_08, suite: libero_spatial, horizon: 220, name: pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate}
+  - {id: libero_spatial_09, suite: libero_spatial, horizon: 220, name: pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate}
+  - {id: libero_object_00, suite: libero_object, horizon: 280, name: pick_up_the_alphabet_soup_and_place_it_in_the_basket}
+  - {id: libero_object_01, suite: libero_object, horizon: 280, name: pick_up_the_cream_cheese_and_place_it_in_the_basket}
+  - {id: libero_object_02, suite: libero_object, horizon: 280, name: pick_up_the_salad_dressing_and_place_it_in_the_basket}
+  - {id: libero_object_03, suite: libero_object, horizon: 280, name: pick_up_the_bbq_sauce_and_place_it_in_the_basket}
+  - {id: libero_object_04, suite: libero_object, horizon: 280, name: pick_up_the_ketchup_and_place_it_in_the_basket}
+  - {id: libero_object_05, suite: libero_object, horizon: 280, name: pick_up_the_tomato_sauce_and_place_it_in_the_basket}
+  - {id: libero_object_06, suite: libero_object, horizon: 280, name: pick_up_the_butter_and_place_it_in_the_basket}
+  - {id: libero_object_07, suite: libero_object, horizon: 280, name: pick_up_the_milk_and_place_it_in_the_basket}
+  - {id: libero_object_08, suite: libero_object, horizon: 280, name: pick_up_the_chocolate_pudding_and_place_it_in_the_basket}
+  - {id: libero_object_09, suite: libero_object, horizon: 280, name: pick_up_the_orange_juice_and_place_it_in_the_basket}
+  - {id: libero_goal_00, suite: libero_goal, horizon: 300, name: open_the_middle_drawer_of_the_cabinet}
+  - {id: libero_goal_01, suite: libero_goal, horizon: 300, name: put_the_bowl_on_the_stove}
+  - {id: libero_goal_02, suite: libero_goal, horizon: 300, name: put_the_wine_bottle_on_top_of_the_cabinet}
+  - {id: libero_goal_03, suite: libero_goal, horizon: 300, name: open_the_top_drawer_and_put_the_bowl_inside}
+  - {id: libero_goal_04, suite: libero_goal, horizon: 300, name: put_the_bowl_on_top_of_the_cabinet}
+  - {id: libero_goal_05, suite: libero_goal, horizon: 300, name: push_the_plate_to_the_front_of_the_stove}
+  - {id: libero_goal_06, suite: libero_goal, horizon: 300, name: put_the_cream_cheese_in_the_bowl}
+  - {id: libero_goal_07, suite: libero_goal, horizon: 300, name: turn_on_the_stove}
+  - {id: libero_goal_08, suite: libero_goal, horizon: 300, name: put_the_bowl_on_the_plate}
+  - {id: libero_goal_09, suite: libero_goal, horizon: 300, name: put_the_wine_bottle_on_the_rack}
+  - {id: libero_10_00, suite: libero_10, horizon: 520, name: LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket}
+  - {id: libero_10_01, suite: libero_10, horizon: 520, name: LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket}
+  - {id: libero_10_02, suite: libero_10, horizon: 520, name: KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it}
+  - {id: libero_10_03, suite: libero_10, horizon: 520, name: KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it}
+  - {id: libero_10_04, suite: libero_10, horizon: 520, name: LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate}
+  - {id: libero_10_05, suite: libero_10, horizon: 520, name: STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy}
+  - {id: libero_10_06, suite: libero_10, horizon: 520, name: LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate}
+  - {id: libero_10_07, suite: libero_10, horizon: 520, name: LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket}
+  - {id: libero_10_08, suite: libero_10, horizon: 520, name: KITCHEN_SCENE8_put_both_moka_pots_on_the_stove}
+  - {id: libero_10_09, suite: libero_10, horizon: 520, name: KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it}

@@ -1,0 +1,236 @@
+{
+  "name": "MAIL-Bench LIBERO libero_spatial score",
+  "platform": "libero",
+  "suite": "libero_spatial",
+  "track": null,
+  "grid": {
+    "fault_mode": "hard_missing",
+    "onsets": [
+      0.3,
+      0.45,
+      0.6
+    ],
+    "lengths_ms": [],
+    "available_rate": null
+  },
+  "official": true,
+  "not_official_because": [],
+  "S_U": 0.484,
+  "S_MAIL": 0.5515000000000001,
+  "tasks": [
+    {
+      "task": "libero_spatial_00",
+      "scenes": 10,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@0.30": 5,
+        "wrist_missing@0.45": 6,
+        "wrist_missing@0.60": 8,
+        "agentview_missing@0.30": 7,
+        "agentview_missing@0.45": 8,
+        "agentview_missing@0.60": 9,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.5200000000000001,
+      "S_MAIL": 0.5677777777777778
+    },
+    {
+      "task": "libero_spatial_01",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 1,
+        "wrist_missing@0.45": 4,
+        "wrist_missing@0.60": 2,
+        "agentview_missing@0.30": 4,
+        "agentview_missing@0.45": 7,
+        "agentview_missing@0.60": 9,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.37,
+      "S_MAIL": 0.37
+    },
+    {
+      "task": "libero_spatial_02",
+      "scenes": 10,
+      "healthy_successes": 8,
+      "successes": {
+        "wrist_missing@0.30": 4,
+        "wrist_missing@0.45": 7,
+        "wrist_missing@0.60": 7,
+        "agentview_missing@0.30": 8,
+        "agentview_missing@0.45": 8,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 2,
+        "all_vision_missing@0.45": 7,
+        "all_vision_missing@0.60": 7
+      },
+      "S_U": 0.66,
+      "S_MAIL": 0.805
+    },
+    {
+      "task": "libero_spatial_03",
+      "scenes": 10,
+      "healthy_successes": 7,
+      "successes": {
+        "wrist_missing@0.30": 3,
+        "wrist_missing@0.45": 6,
+        "wrist_missing@0.60": 3,
+        "agentview_missing@0.30": 6,
+        "agentview_missing@0.45": 7,
+        "agentview_missing@0.60": 6,
+        "all_vision_missing@0.30": 2,
+        "all_vision_missing@0.45": 1,
+        "all_vision_missing@0.60": 1
+      },
+      "S_U": 0.42000000000000004,
+      "S_MAIL": 0.5700000000000001
+    },
+    {
+      "task": "libero_spatial_04",
+      "scenes": 10,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@0.30": 4,
+        "wrist_missing@0.45": 4,
+        "wrist_missing@0.60": 3,
+        "agentview_missing@0.30": 8,
+        "agentview_missing@0.45": 8,
+        "agentview_missing@0.60": 8,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.44000000000000006,
+      "S_MAIL": 0.47888888888888886
+    },
+    {
+      "task": "libero_spatial_05",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 7,
+        "wrist_missing@0.45": 7,
+        "wrist_missing@0.60": 10,
+        "agentview_missing@0.30": 9,
+        "agentview_missing@0.45": 9,
+        "agentview_missing@0.60": 10,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.62,
+      "S_MAIL": 0.62
+    },
+    {
+      "task": "libero_spatial_06",
+      "scenes": 10,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@0.30": 10,
+        "wrist_missing@0.45": 10,
+        "wrist_missing@0.60": 9,
+        "agentview_missing@0.30": 8,
+        "agentview_missing@0.45": 10,
+        "agentview_missing@0.60": 9,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 3,
+        "all_vision_missing@0.60": 6
+      },
+      "S_U": 0.75,
+      "S_MAIL": 0.75
+    },
+    {
+      "task": "libero_spatial_07",
+      "scenes": 10,
+      "healthy_successes": 7,
+      "successes": {
+        "wrist_missing@0.30": 4,
+        "wrist_missing@0.45": 7,
+        "wrist_missing@0.60": 7,
+        "agentview_missing@0.30": 2,
+        "agentview_missing@0.45": 1,
+        "agentview_missing@0.60": 4,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 1,
+        "all_vision_missing@0.60": 2
+      },
+      "S_U": 0.35,
+      "S_MAIL": 0.4699999999999999
+    },
+    {
+      "task": "libero_spatial_08",
+      "scenes": 10,
+      "healthy_successes": 6,
+      "successes": {
+        "wrist_missing@0.30": 2,
+        "wrist_missing@0.45": 1,
+        "wrist_missing@0.60": 0,
+        "agentview_missing@0.30": 5,
+        "agentview_missing@0.45": 6,
+        "agentview_missing@0.60": 6,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 0
+      },
+      "S_U": 0.26,
+      "S_MAIL": 0.39333333333333337
+    },
+    {
+      "task": "libero_spatial_09",
+      "scenes": 10,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@0.30": 5,
+        "wrist_missing@0.45": 8,
+        "wrist_missing@0.60": 9,
+        "agentview_missing@0.30": 6,
+        "agentview_missing@0.45": 4,
+        "agentview_missing@0.60": 3,
+        "all_vision_missing@0.30": 0,
+        "all_vision_missing@0.45": 0,
+        "all_vision_missing@0.60": 1
+      },
+      "S_U": 0.45,
+      "S_MAIL": 0.49000000000000005
+    }
+  ],
+  "one_checkpoint_per_suite": true,
+  "evaluation_scenes_used": "not recorded",
+  "measurement_identity": {
+    "method_id": "groot_n1_5_libero_spatial",
+    "checkpoint_hash": "a338a3e97e99570f0284599834e40141888f30c1b5bedb24a547dedb59150335",
+    "method_config_hash": "077eebf13aaba0cd22cc9de537934889952fcd8ca70bd7f37aff3d1f9b773abe",
+    "runner_config_hash": "95ccdae4a3bba13016f80c8b04de68b516b8137047bee2fdd0299634c3458650",
+    "dataset_authorization_hash": "22fe99671c8d04bc0c17ca2ab981fdae11ab151c24c1ae335c2f5e78f8d4be20"
+  },
+  "cells_that_raised": {
+    "healthy": {},
+    "fault": {}
+  },
+  "cells_without_fault_exposure": 0,
+  "fault_exposure_medians": {
+    "faulted_observations_consumed": 114.0,
+    "post_fault_action_steps": 114.0,
+    "max_actions_after_fault_query": 1.0,
+    "native_action_chunk_length": 16.0,
+    "mean_query_interval": 1.0,
+    "post_onset_query_count": 114.0
+  },
+  "completion_steps": {
+    "pairs": 399,
+    "median_delay": 5.0,
+    "median_relative_delay": 0.04716981132075472
+  },
+  "benchmark_version": "1.1.0",
+  "suites": {
+    "libero_spatial": {
+      "S_U": 0.484,
+      "S_MAIL": 0.5515000000000001
+    }
+  }
+}

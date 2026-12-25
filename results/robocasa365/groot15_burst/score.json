@@ -1,0 +1,377 @@
+{
+  "name": "MAIL-Bench burst score",
+  "platform": "robocasa365",
+  "suite": "atomic_seen",
+  "track": "burst",
+  "grid": {
+    "fault_mode": "burst_dropout",
+    "onsets": [
+      0.5
+    ],
+    "lengths_ms": [
+      300,
+      500,
+      1000
+    ],
+    "available_rate": 0.5
+  },
+  "official": true,
+  "not_official_because": [],
+  "S_U": 0.1998888888888889,
+  "S_MAIL": 0.35662746703109605,
+  "tasks": [
+    {
+      "task": "CloseBlenderLid",
+      "scenes": 50,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 3,
+        "wrist_missing@500ms": 1,
+        "wrist_missing@1000ms": 2,
+        "agentview_missing@300ms": 0,
+        "agentview_missing@500ms": 2,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 0,
+        "all_vision_missing@500ms": 1,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.038,
+      "S_MAIL": 0.11000000000000001
+    },
+    {
+      "task": "CloseFridge",
+      "scenes": 50,
+      "healthy_successes": 34,
+      "successes": {
+        "wrist_missing@300ms": 23,
+        "wrist_missing@500ms": 24,
+        "wrist_missing@1000ms": 23,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 10,
+        "agentview_missing@1000ms": 13,
+        "all_vision_missing@300ms": 14,
+        "all_vision_missing@500ms": 17,
+        "all_vision_missing@1000ms": 17
+      },
+      "S_U": 0.37,
+      "S_MAIL": 0.5121176470588235
+    },
+    {
+      "task": "CloseToasterOvenDoor",
+      "scenes": 50,
+      "healthy_successes": 21,
+      "successes": {
+        "wrist_missing@300ms": 13,
+        "wrist_missing@500ms": 13,
+        "wrist_missing@1000ms": 13,
+        "agentview_missing@300ms": 8,
+        "agentview_missing@500ms": 8,
+        "agentview_missing@1000ms": 8,
+        "all_vision_missing@300ms": 3,
+        "all_vision_missing@500ms": 4,
+        "all_vision_missing@1000ms": 5
+      },
+      "S_U": 0.192,
+      "S_MAIL": 0.39914285714285713
+    },
+    {
+      "task": "CoffeeSetupMug",
+      "scenes": 50,
+      "healthy_successes": 9,
+      "successes": {
+        "wrist_missing@300ms": 1,
+        "wrist_missing@500ms": 3,
+        "wrist_missing@1000ms": 0,
+        "agentview_missing@300ms": 2,
+        "agentview_missing@500ms": 1,
+        "agentview_missing@1000ms": 2,
+        "all_vision_missing@300ms": 0,
+        "all_vision_missing@500ms": 0,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.036,
+      "S_MAIL": 0.118
+    },
+    {
+      "task": "NavigateKitchen",
+      "scenes": 50,
+      "healthy_successes": 3,
+      "successes": {
+        "wrist_missing@300ms": 3,
+        "wrist_missing@500ms": 3,
+        "wrist_missing@1000ms": 2,
+        "agentview_missing@300ms": 0,
+        "agentview_missing@500ms": 0,
+        "agentview_missing@1000ms": 0,
+        "all_vision_missing@300ms": 0,
+        "all_vision_missing@500ms": 0,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.022,
+      "S_MAIL": 0.27266666666666667
+    },
+    {
+      "task": "OpenCabinet",
+      "scenes": 50,
+      "healthy_successes": 29,
+      "successes": {
+        "wrist_missing@300ms": 17,
+        "wrist_missing@500ms": 21,
+        "wrist_missing@1000ms": 19,
+        "agentview_missing@300ms": 10,
+        "agentview_missing@500ms": 11,
+        "agentview_missing@1000ms": 15,
+        "all_vision_missing@300ms": 1,
+        "all_vision_missing@500ms": 4,
+        "all_vision_missing@1000ms": 2
+      },
+      "S_U": 0.258,
+      "S_MAIL": 0.4028275862068965
+    },
+    {
+      "task": "OpenDrawer",
+      "scenes": 50,
+      "healthy_successes": 25,
+      "successes": {
+        "wrist_missing@300ms": 4,
+        "wrist_missing@500ms": 6,
+        "wrist_missing@1000ms": 4,
+        "agentview_missing@300ms": 21,
+        "agentview_missing@500ms": 18,
+        "agentview_missing@1000ms": 18,
+        "all_vision_missing@300ms": 1,
+        "all_vision_missing@500ms": 2,
+        "all_vision_missing@1000ms": 1
+      },
+      "S_U": 0.2,
+      "S_MAIL": 0.35
+    },
+    {
+      "task": "OpenStandMixerHead",
+      "scenes": 50,
+      "healthy_successes": 29,
+      "successes": {
+        "wrist_missing@300ms": 15,
+        "wrist_missing@500ms": 18,
+        "wrist_missing@1000ms": 20,
+        "agentview_missing@300ms": 19,
+        "agentview_missing@500ms": 22,
+        "agentview_missing@1000ms": 21,
+        "all_vision_missing@300ms": 10,
+        "all_vision_missing@500ms": 12,
+        "all_vision_missing@1000ms": 12
+      },
+      "S_U": 0.35600000000000004,
+      "S_MAIL": 0.5717931034482758
+    },
+    {
+      "task": "PickPlaceCounterToCabinet",
+      "scenes": 50,
+      "healthy_successes": 41,
+      "successes": {
+        "wrist_missing@300ms": 23,
+        "wrist_missing@500ms": 26,
+        "wrist_missing@1000ms": 33,
+        "agentview_missing@300ms": 20,
+        "agentview_missing@500ms": 25,
+        "agentview_missing@1000ms": 20,
+        "all_vision_missing@300ms": 1,
+        "all_vision_missing@500ms": 3,
+        "all_vision_missing@1000ms": 3
+      },
+      "S_U": 0.39,
+      "S_MAIL": 0.457609756097561
+    },
+    {
+      "task": "PickPlaceCounterToStove",
+      "scenes": 50,
+      "healthy_successes": 34,
+      "successes": {
+        "wrist_missing@300ms": 16,
+        "wrist_missing@500ms": 17,
+        "wrist_missing@1000ms": 19,
+        "agentview_missing@300ms": 15,
+        "agentview_missing@500ms": 19,
+        "agentview_missing@1000ms": 20,
+        "all_vision_missing@300ms": 0,
+        "all_vision_missing@500ms": 0,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.28,
+      "S_MAIL": 0.37976470588235295
+    },
+    {
+      "task": "PickPlaceDrawerToCounter",
+      "scenes": 50,
+      "healthy_successes": 21,
+      "successes": {
+        "wrist_missing@300ms": 2,
+        "wrist_missing@500ms": 2,
+        "wrist_missing@1000ms": 3,
+        "agentview_missing@300ms": 9,
+        "agentview_missing@500ms": 14,
+        "agentview_missing@1000ms": 10,
+        "all_vision_missing@300ms": 2,
+        "all_vision_missing@500ms": 1,
+        "all_vision_missing@1000ms": 1
+      },
+      "S_U": 0.13,
+      "S_MAIL": 0.2515238095238095
+    },
+    {
+      "task": "PickPlaceSinkToCounter",
+      "scenes": 50,
+      "healthy_successes": 39,
+      "successes": {
+        "wrist_missing@300ms": 15,
+        "wrist_missing@500ms": 16,
+        "wrist_missing@1000ms": 21,
+        "agentview_missing@300ms": 16,
+        "agentview_missing@500ms": 19,
+        "agentview_missing@1000ms": 18,
+        "all_vision_missing@300ms": 1,
+        "all_vision_missing@500ms": 1,
+        "all_vision_missing@1000ms": 3
+      },
+      "S_U": 0.29800000000000004,
+      "S_MAIL": 0.36005128205128206
+    },
+    {
+      "task": "PickPlaceToasterToCounter",
+      "scenes": 50,
+      "healthy_successes": 36,
+      "successes": {
+        "wrist_missing@300ms": 18,
+        "wrist_missing@500ms": 18,
+        "wrist_missing@1000ms": 17,
+        "agentview_missing@300ms": 9,
+        "agentview_missing@500ms": 14,
+        "agentview_missing@1000ms": 12,
+        "all_vision_missing@300ms": 0,
+        "all_vision_missing@500ms": 1,
+        "all_vision_missing@1000ms": 1
+      },
+      "S_U": 0.252,
+      "S_MAIL": 0.32199999999999995
+    },
+    {
+      "task": "SlideDishwasherRack",
+      "scenes": 50,
+      "healthy_successes": 21,
+      "successes": {
+        "wrist_missing@300ms": 15,
+        "wrist_missing@500ms": 13,
+        "wrist_missing@1000ms": 14,
+        "agentview_missing@300ms": 18,
+        "agentview_missing@500ms": 19,
+        "agentview_missing@1000ms": 18,
+        "all_vision_missing@300ms": 11,
+        "all_vision_missing@500ms": 14,
+        "all_vision_missing@1000ms": 12
+      },
+      "S_U": 0.31000000000000005,
+      "S_MAIL": 0.6800952380952381
+    },
+    {
+      "task": "TurnOffStove",
+      "scenes": 50,
+      "healthy_successes": 8,
+      "successes": {
+        "wrist_missing@300ms": 2,
+        "wrist_missing@500ms": 2,
+        "wrist_missing@1000ms": 3,
+        "agentview_missing@300ms": 6,
+        "agentview_missing@500ms": 6,
+        "agentview_missing@1000ms": 6,
+        "all_vision_missing@300ms": 1,
+        "all_vision_missing@500ms": 0,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.068,
+      "S_MAIL": 0.341
+    },
+    {
+      "task": "TurnOnElectricKettle",
+      "scenes": 50,
+      "healthy_successes": 21,
+      "successes": {
+        "wrist_missing@300ms": 9,
+        "wrist_missing@500ms": 8,
+        "wrist_missing@1000ms": 11,
+        "agentview_missing@300ms": 11,
+        "agentview_missing@500ms": 14,
+        "agentview_missing@1000ms": 16,
+        "all_vision_missing@300ms": 5,
+        "all_vision_missing@500ms": 7,
+        "all_vision_missing@1000ms": 10
+      },
+      "S_U": 0.22400000000000003,
+      "S_MAIL": 0.4753333333333333
+    },
+    {
+      "task": "TurnOnMicrowave",
+      "scenes": 50,
+      "healthy_successes": 10,
+      "successes": {
+        "wrist_missing@300ms": 2,
+        "wrist_missing@500ms": 3,
+        "wrist_missing@1000ms": 1,
+        "agentview_missing@300ms": 1,
+        "agentview_missing@500ms": 2,
+        "agentview_missing@1000ms": 1,
+        "all_vision_missing@300ms": 1,
+        "all_vision_missing@500ms": 0,
+        "all_vision_missing@1000ms": 0
+      },
+      "S_U": 0.042,
+      "S_MAIL": 0.12999999999999998
+    },
+    {
+      "task": "TurnOnSinkFaucet",
+      "scenes": 50,
+      "healthy_successes": 19,
+      "successes": {
+        "wrist_missing@300ms": 1,
+        "wrist_missing@500ms": 3,
+        "wrist_missing@1000ms": 3,
+        "agentview_missing@300ms": 11,
+        "agentview_missing@500ms": 12,
+        "agentview_missing@1000ms": 13,
+        "all_vision_missing@300ms": 1,
+        "all_vision_missing@500ms": 1,
+        "all_vision_missing@1000ms": 2
+      },
+      "S_U": 0.132,
+      "S_MAIL": 0.2853684210526316
+    }
+  ],
+  "one_checkpoint_per_suite": false,
+  "evaluation_scenes_used": "none",
+  "measurement_identity": {
+    "method_id": "groot_n1_5_robocasa",
+    "checkpoint_hash": "bfbedfff92a2aace210c3db34d192ba7a53997ad38abb82dfe8a3f110e78d25a",
+    "method_config_hash": "ae98936c18667a53e1b2cfc11184e13c4b2fed71ec1a9824fc3ec07bc3ae82cf",
+    "runner_config_hash": "566ad427c29585924ac2ec3e3338a19d47b73e51d6adb452162672501bf25dac",
+    "dataset_authorization_hash": "aac2ed82fa99aedaa641f85e6cebe28b1569f0fe4376783f0012c4e9e4ee9bf1"
+  },
+  "cells_that_raised": {
+    "healthy": {},
+    "fault": {}
+  },
+  "cells_without_fault_exposure": 26,
+  "fault_exposure_medians": {
+    "faulted_observations_consumed": 18.0,
+    "post_fault_action_steps": 404.0,
+    "max_actions_after_fault_query": 16.0,
+    "native_action_chunk_length": 16.0,
+    "mean_query_interval": 13.81578947368421,
+    "post_onset_query_count": 31.0
+  },
+  "completion_steps": {
+    "pairs": 1363,
+    "median_delay": 5.0,
+    "median_relative_delay": 0.026615969581749048
+  },
+  "benchmark_version": "1.1.0",
+  "query_visibility": 0.3683954241334511
+}

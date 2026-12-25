@@ -1,11 +1,14 @@
-"""Platform adapters: the simulators a policy is evaluated on.
+"""The two simulators."""
 
-A platform turns its own observation format into the canonical observation the
-execution kernel understands.  Platforms know nothing about which policy will
-be run, and the kernel knows nothing about which simulator produced an
-observation.  MAIL-Bench evaluates on RoboCasa; the adapter is imported
-from :mod:`mail_bench.platforms.robocasa` so that importing the package does not
-require the simulator.
-"""
+from __future__ import annotations
 
-__all__ = ["robocasa"]
+
+def scene_adapter(platform: str):
+    """The platform's adapter, its simulator not yet imported."""
+    if platform == "libero":
+        from .libero import LiberoScene
+
+        return LiberoScene
+    from .robocasa import RoboCasaScene
+
+    return RoboCasaScene
